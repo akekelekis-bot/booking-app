@@ -730,6 +730,23 @@
 
   .appt .du{ font-style:normal; font-size:.74em; font-weight:600; opacity:.7; margin-left:5px; flex:none; padding:0 5px; border-radius:999px; background:rgba(0,0,0,.07); }
   .cell.u.busy{ background-image:repeating-linear-gradient(135deg, transparent 0 7px, rgba(120,110,90,.20) 7px 9px) !important; }
+  /* ---------- πολλαπλά ραντεβού ---------- */
+  #rep-body{ margin-top:8px; padding:12px 14px; border:1px solid var(--line); border-radius:16px; background:#FBFAF7; }
+  .rep-lbl{ font-size:12px; color:var(--ink-soft); margin-bottom:6px; }
+  .rep-days{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .rep-days button{ min-width:48px; padding:8px 10px; border:1px solid var(--line); border-radius:999px; background:#fff; font-family:inherit; font-size:13px; cursor:pointer; color:var(--ink-soft); }
+  .rep-days button.on{ background:#2B2B2B; color:#fff; border-color:#2B2B2B; }
+  .rep-days button:disabled{ opacity:1; cursor:default; }
+  .rep-line{ display:flex; align-items:center; gap:10px; margin:6px 0; font-size:13px; } .rep-line input[type=number]{ width:72px; }
+  .rep-line input[type=checkbox]{ width:auto; margin-right:6px; }
+  #rep-body label{ text-transform:none; letter-spacing:0; font-size:13px; color:var(--ink); display:flex; align-items:center; margin:0; }
+  .rep-sum{ font-size:13px; margin:10px 0 6px; font-weight:600; }
+  .rep-list{ display:flex; flex-direction:column; gap:4px; max-height:300px; overflow:auto; }
+  .rep-row{ display:grid; grid-template-columns:22px 1fr 128px; align-items:center; gap:4px 10px; padding:8px 10px; border-radius:12px; background:#fff; border:1px solid var(--line); font-size:13px; }
+  .rep-row input[type=checkbox]{ width:18px; height:18px; margin:0; }
+  .rep-row input[type=time]{ padding:5px 8px; font-size:13px; border-radius:999px; width:128px; }
+  .rep-row .st{ grid-column:2 / 4; } .rep-row .st i{ font-style:normal; color:var(--ink-soft); margin-right:6px; }
+  .rep-row .st{ font-size:12px; color:#5F7A58; } .rep-row.warn .st{ color:#9A6A1F; } .rep-row.bad .st{ color:#B9503F; } .rep-row.off{ opacity:.55; }
   /* ---------- Απόδοση ---------- */
   .perf{ max-width:1180px; margin:0 auto; padding:6px 4px 40px; color:#1F2A37; }
   .perf h3{ font-family:Georgia,'Times New Roman',serif; font-weight:500; font-size:20px; margin:30px 0 4px; letter-spacing:-.01em; }
@@ -874,6 +891,17 @@
         </select>
       </div>
       <div class="field"><label>Συνεδρία Νο <span style="text-transform:none;letter-spacing:0;opacity:.7">· την ορίζεις εσύ, συνεχίζει μόνη της</span></label><input type="number" id="f-sn" min="1" step="1" placeholder="—" style="max-width:120px"></div>
+      <div class="field" id="rep-field">
+        <button type="button" id="rep-toggle" class="linkbtn">＋ Πολλαπλά ραντεβού (επανάληψη)</button>
+        <div id="rep-body" style="display:none">
+          <div class="rep-lbl">Ημέρες της εβδομάδας · ίδια ώρα</div>
+          <div id="rep-days" class="rep-days"></div>
+          <div class="rep-line"><span>Πόσα ραντεβού συνολικά</span><input type="number" id="rep-n" min="2" max="40" value="8"></div>
+          <div class="rep-line"><label><input type="checkbox" id="rep-sms" checked> Ένα SMS στον ασθενή με όλες τις ημερομηνίες</label></div>
+          <div id="rep-sum" class="rep-sum"></div>
+          <div id="rep-list" class="rep-list"></div>
+        </div>
+      </div>
       <div class="field" id="plan-field"><label>Πλάνο χρέωσης <span style="text-transform:none;letter-spacing:0;opacity:.7">· τι έχετε συμφωνήσει</span></label>
         <div id="plan-lock"><button type="button" id="plan-unlock" class="linkbtn">🔒 Ξεκλείδωμα για να δεις / ορίσεις</button></div>
         <div id="plan-body" style="display:none">
@@ -1217,6 +1245,7 @@ function openModal(b, date, time, cat){
   document.getElementById('delete-btn').style.display = b ? '' : 'none';
   { const fb = document.getElementById('finish-btn'); fb.style.display = b ? '' : 'none'; fb.textContent = b && inactiveMap[ptKey(b.name, b.phone)] ? 'Επανενεργοποίηση ασθενή' : 'Ολοκλήρωση θεραπείας'; }
   setMsg('');
+  repReset(!!b);
   modal.style.display = 'flex';
 }
 // A cancelled appointment doesn't hold a time slot, so its date/time are locked while it stays cancelled.
@@ -1386,6 +1415,7 @@ function suggestSn(){
   const name = document.getElementById('f-name').value.trim(), phone = document.getElementById('f-phone').value.trim();
   if (!name && !phone) { sn.value = ''; return; }
   sn.value = nextSession(name, phone);
+  if (typeof REP !== 'undefined' && REP.on) repRender();
 }
 document.getElementById('f-sn').addEventListener('input', e => { e.target.dataset.touched = '1'; });
 ['f-name','f-phone'].forEach(id => document.getElementById(id).addEventListener('change', suggestSn));
@@ -1447,6 +1477,106 @@ async function writeBooking(kind, obj, id){
   }
   return r;
 }
+// ---------- πολλαπλά ραντεβού (επανάληψη) ----------
+// Αργίες που δεν κλείνουν αυτόματα: ο έλεγχος τις δείχνει και τις αφήνει απενεργοποιημένες.
+const GR_HOL = new Set(['2026-12-25','2026-12-26','2027-01-01','2027-01-06','2027-03-15','2027-03-25','2027-04-30','2027-05-01','2027-05-03','2027-06-21','2027-08-15','2027-10-28','2027-12-25','2027-12-26']);
+const REP = { on:false, days:new Set(), rows:[] };
+const repEl = id => document.getElementById(id);
+function repReset(isEditing){
+  REP.on = false; REP.rows = []; REP.days = new Set();
+  repEl('rep-field').style.display = isEditing ? 'none' : '';
+  repEl('rep-body').style.display = 'none';
+  repEl('rep-toggle').textContent = '＋ Πολλαπλά ραντεβού (επανάληψη)';
+  repEl('save-btn').textContent = 'Αποθήκευση';
+  repEl('rep-n').value = '8'; repEl('rep-sms').checked = true;
+}
+function repStartDow(){ const d = repEl('f-date').value; return d ? dowMon(parseYmd(d)) : null; }
+function repDayChips(){
+  const sd = repStartDow(); if (sd !== null && sd < 6) REP.days.add(sd);
+  repEl('rep-days').innerHTML = [0,1,2,3,4,5].map(w => `<button type="button" data-w="${w}" class="${REP.days.has(w) ? 'on' : ''}" ${w === sd ? 'disabled' : ''}>${DAYS_SHORT[w]}</button>`).join('');
+}
+function repCheck(r){
+  const cat = repEl('f-cat').value, dur = parseInt(repEl('f-dur').value, 10) || 60;
+  if (GR_HOL.has(r.date)) return { k:'bad', t:'αργία' };
+  if (dowMon(parseYmd(r.date)) === 5) return { k:'bad', t:'Σάββατο: κλειστό' };
+  if (!r.time) return { k:'bad', t:'βάλε ώρα' };
+  const ov = overlapping(r.date, r.time, dur, cat, null);
+  if (cat !== 'gym') return ov.length ? { k:'bad', t:'πιασμένο: ' + ov[0].name } : { k:'ok', t:'ελεύθερο' };
+  const pk = peakLoad(r.date, r.time, dur, cat, null);
+  if (pk >= GYM_MAX) return { k:'bad', t:'γεμάτο (' + pk + ' άτομα)' };
+  if (pk >= GYM_TARGET) return { k:'warn', t:'θα είναι το 4ο άτομο' };
+  return { k:'ok', t: pk ? 'ελεύθερο (' + pk + ' άτομα ήδη)' : 'ελεύθερο' };
+}
+function repBuild(){
+  const date = repEl('f-date').value, time = repEl('f-time').value;
+  const n = Math.max(1, Math.min(40, parseInt(repEl('rep-n').value, 10) || 2));
+  REP.rows = [];
+  if (!date || !REP.days.size) { repRender(); return; }
+  let d = parseYmd(date);
+  for (let g = 0; g < 400 && REP.rows.length < n; g++, d = addDays(d, 1)) {
+    if (REP.days.has(dowMon(d))) { const r = { date: ymd(d), time }; r.chk = repCheck(r); r.on = r.chk.k !== 'bad'; REP.rows.push(r); }
+  }
+  repRender();
+}
+function repRender(){
+  const base = parseInt(repEl('f-sn').value, 10) || null;
+  let idx = 0;
+  repEl('rep-list').innerHTML = REP.rows.map((r, i) => {
+    const sn = r.on && base ? 'Νο ' + (base + idx++) : '';
+    const d = parseYmd(r.date);
+    return `<div class="rep-row ${r.chk.k === 'bad' ? 'bad' : r.chk.k === 'warn' ? 'warn' : ''} ${r.on ? '' : 'off'}"><input type="checkbox" data-i="${i}" ${r.on ? 'checked' : ''}><b>${DAYS_SHORT[dowMon(d)]} ${d.getDate()} ${MONTHS_SHORT[d.getMonth()]}</b><input type="time" step="1800" data-t="${i}" value="${r.time}"><span class="st">${sn ? `<i>${sn} ·</i>` : ""}${r.chk.t}</span></div>`;
+  }).join('');
+  const on = REP.rows.filter(r => r.on).length, bad = REP.rows.filter(r => r.chk.k === 'bad').length;
+  repEl('rep-sum').textContent = REP.rows.length ? `${on} ραντεβού θα κλείσουν` + (bad ? ` · ${bad} έχουν πρόβλημα (αργία, κλειστό ή πιασμένο)` : '') : 'Διάλεξε ημέρα και ώρα.';
+  repEl('save-btn').textContent = REP.on ? (on ? `Κλείσιμο ${on} ραντεβού` : 'Κλείσιμο ραντεβού') : 'Αποθήκευση';
+}
+repEl('rep-toggle').addEventListener('click', () => {
+  REP.on = !REP.on;
+  repEl('rep-body').style.display = REP.on ? '' : 'none';
+  repEl('rep-toggle').textContent = REP.on ? '− Μόνο ένα ραντεβού' : '＋ Πολλαπλά ραντεβού (επανάληψη)';
+  if (REP.on) { REP.days = new Set(); repDayChips(); repBuild(); } else { repEl('save-btn').textContent = 'Αποθήκευση'; }
+});
+repEl('rep-days').addEventListener('click', e => { const b = e.target.closest('button[data-w]'); if (!b || b.disabled) return; const w = +b.dataset.w; REP.days.has(w) ? REP.days.delete(w) : REP.days.add(w); repDayChips(); repBuild(); });
+repEl('rep-list').addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.i !== undefined) { REP.rows[+t.dataset.i].on = t.checked; repRender(); }
+  else if (t.dataset.t !== undefined) { const r = REP.rows[+t.dataset.t]; r.time = t.value; r.chk = repCheck(r); r.on = r.chk.k !== 'bad'; repRender(); }
+});
+['f-date','f-time','f-cat','f-dur','rep-n','f-sn'].forEach(id => { repEl(id).addEventListener('change', () => { if (!REP.on) return; if (id === 'f-date') { REP.days = new Set(); repDayChips(); } if (id === 'f-sn') repRender(); else repBuild(); }); });
+function sendSmsMulti(phone, name, list){
+  const txt = list.map(r => { const d = parseYmd(r.date); return `${DAYS_SHORT[dowMon(d)]} ${d.getDate()}/${d.getMonth() + 1} ${r.time}`; }).join(', ');
+  const text = `Γεια σου ${name}, τα ραντεβού σου στο SportsRehub επιβεβαιώθηκαν: ${txt}. Θερμοπύλων 1, Άγιος Νικόλαος. Τηλ: 2841089303`;
+  supa.functions.invoke('send-sms', { body: { phone, message: text } }).catch(err => console.error('SMS send failed:', err));
+}
+async function saveSeries(f){
+  const rows = REP.rows.filter(r => r.on);
+  if (!rows.length) { setMsg('Επίλεξε τουλάχιστον ένα ραντεβού.'); return; }
+  const btn = repEl('save-btn'); btn.disabled = true; btn.textContent = 'Αποθήκευση…'; setMsg('');
+  const ok = [], fail = []; let sn = f.sessNo;
+  try { localStorage.setItem('sr_lastcat', f.cat); } catch(_){}
+  try {
+    for (const r of rows) {
+      r.chk = repCheck(r);
+      if (r.chk.k === 'bad') { fail.push({ r, why: r.chk.t }); continue; }
+      try {
+        const slotId = await claimSlot(r.date, r.time, null, f.cat, 4);
+        if (!slotId) { fail.push({ r, why: 'πιασμένο' }); continue; }
+        const { error } = await writeBooking('insert', { slot_id: slotId, full_name: f.name, phone: f.phone, reason: f.reason, language: 'el', session_no: sn, duration: f.dur });
+        if (error) throw error;
+        ok.push(r); if (sn) sn++;
+      } catch (err) { console.error(err); fail.push({ r, why: 'σφάλμα' }); }
+    }
+    if (ok.length && repEl('rep-sms').checked) sendSmsMulti(f.phone, f.name, ok);
+    if (ok.length) {
+      if (inactiveMap[ptKey(f.name, f.phone)]) { await supa.from('patient_status').delete().eq('patient_key', ptKey(f.name, f.phone)); }
+      await applyPlan(f.name, f.phone, f.cat, ok[0].date);
+    }
+    closeModal();
+    if (ok.length) anchor = parseYmd(ok[0].date);
+    await loadBookings();
+    if (fail.length) alert(`Έκλεισαν ${ok.length} ραντεβού.\nΔεν έκλεισαν:\n` + fail.map(x => `• ${x.r.date} ${x.r.time}: ${x.why}`).join('\n'));
+  } finally { btn.disabled = false; btn.textContent = 'Αποθήκευση'; }
+}
 document.getElementById('appt-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const date = document.getElementById('f-date').value;
@@ -1469,6 +1599,7 @@ document.getElementById('appt-form').addEventListener('submit', async (e) => {
   };
   const sessNo = parseInt(document.getElementById('f-sn').value, 10) || null;
   if (!date || !time || !name || !phone) { setMsg('Συμπλήρωσε ημερομηνία, ώρα, όνομα και τηλέφωνο.'); return; }
+  if (!editing && REP.on) { await saveSeries({ date, time, name, phone, reason, cat, dur, sessNo }); return; }
 
   const btn = document.getElementById('save-btn');
   btn.disabled = true; btn.textContent = 'Αποθήκευση…'; setMsg('');
