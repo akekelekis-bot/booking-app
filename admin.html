@@ -874,14 +874,44 @@
   .tgrid.uni .cell.u.sat.physio{ background:#F3F7FC !important; } .tgrid.uni .cell.u.sat.gym{ background:#FDF4E5 !important; }
   .tgrid.uni .cell.u.gym{ border-right:2px solid #EFE3CC !important; }
   .tgrid.uni .cell.u:hover{ filter:brightness(.97); }
-  .appt.u.physio.new{ background:#fff !important; border:1px solid #C9D8EC !important; color:#2B3A52 !important; }
-  .appt.u.gym.new{ background:#fff !important; border:1px solid #E8CFA6 !important; color:#5A4630 !important; }
+  .appt.u.physio.new{ background:#E4ECF7 !important; border:1px solid #D0DDEE !important; color:#2B3A52 !important; }
+  .appt.u.gym.new{ background:#F6E7D2 !important; border:1px solid #EBD5B4 !important; color:#5A4630 !important; }
   .tgrid.fit .appt.u.completed{ background:#EAD3CC !important; border-color:#E2C2B8 !important; color:#6B2F20 !important; }
   .tgrid.fit .appt.u.completed .mk{ color:#B5503C !important; }
   .tgrid.fit .appt.u.cancelled{ background:#ECECEE !important; border-color:#E0E0E3 !important; color:#85858B !important; }
   .tgrid.fit .appt.u.cancelled .mk{ color:#85858B !important; }
   .ag-row.completed{ background:#EAD3CC !important; color:#6B2F20 !important; }
   .ag-row.cancelled{ background:#ECECEE !important; color:#85858B !important; }
+
+  /* ===== Πιο παραλληλόγραμμη καρτέλα, πολλαπλά ραντεβού δίπλα ===== */
+  #modal .modal{ max-width:760px !important; }
+  #modal .modal:has(#appt-form.rep-open){ max-width:1080px !important; }
+  #appt-form.rep-open{ grid-template-columns:repeat(6,1fr) 380px; column-gap:16px; }
+  #appt-form.rep-open #rep-field{ grid-column:7; grid-row:1 / span 7; order:0 !important; border-top:0; border-left:1px solid var(--line); padding:0 0 0 18px; align-self:stretch; }
+  #appt-form.rep-open #modal-msg, #appt-form.rep-open .modal-actions{ grid-column:1 / -1; }
+  #appt-form.rep-open .rep-list{ max-height:min(250px, 28vh); }
+  #appt-form textarea{ min-height:46px; }
+  @media (max-width:900px){
+    #appt-form.rep-open{ grid-template-columns:repeat(6,1fr); }
+    #appt-form.rep-open #rep-field{ grid-column:1 / -1; grid-row:auto; order:6 !important; border-left:0; padding:8px 0 0; }
+  }
+
+  #appt-form input[type=checkbox]{ width:auto !important; padding:0 !important; }
+  #appt-form .rep-line input[type=number]{ width:72px; }
+  #appt-form.rep-open{ grid-template-columns:repeat(6,1fr) 430px; }
+  #appt-form.rep-open .rep-list{ max-height:min(390px, 46vh); gap:3px; }
+  #appt-form .rep-row{ grid-template-columns:20px 72px 128px 1fr; padding:4px 10px; gap:0 8px; border-radius:10px; }
+  #appt-form .rep-row .st{ grid-column:auto; font-size:11.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #appt-form .rep-row input[type=time]{ width:128px; padding:3px 6px; font-size:12.5px; }
+  #appt-form .rep-row b{ font-size:13px; white-space:nowrap; }
+  #modal .modal:has(#appt-form.rep-open){ max-width:1120px !important; }
+
+  #notify-field{ order:4; } .notify-row{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .nbtn{ border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:8px 18px; font-family:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+  #wa-btn{ color:#1F7A4D; border-color:#BFE0CF; } #wa-btn:hover{ background:#EEF8F2; }
+  #vb-btn{ color:#6B4FA3; border-color:#D6CBEA; } #vb-btn:hover{ background:#F4F0FA; }
+  .nchk{ display:flex !important; align-items:center; gap:6px; margin:0 0 0 auto !important; font-size:12.5px !important; text-transform:none !important; letter-spacing:0 !important; cursor:pointer; }
+  #appt-form.rep-open #f-sms-l{ display:none !important; }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 </head>
@@ -979,6 +1009,9 @@
           <option value="completed">Ολοκληρωμένο</option>
           <option value="cancelled">Ακυρωμένο</option>
         </select>
+      </div>
+      <div class="field" id="notify-field"><label>Ενημέρωση πελάτη</label>
+        <div class="notify-row"><button type="button" class="nbtn" id="wa-btn">WhatsApp</button><button type="button" class="nbtn" id="vb-btn">Viber</button><label class="nchk" id="f-sms-l"><input type="checkbox" id="f-sms" checked> Στείλε και SMS στην αποθήκευση</label></div>
       </div>
       <div class="field"><label>Συνεδρία Νο <span style="text-transform:none;letter-spacing:0;opacity:.7">· αυτόματη · οι ακυρώσεις δεν μετράνε</span></label><input type="number" id="f-sn" min="1" step="1" placeholder="—" style="max-width:120px"></div>
       <div id="pt-sum" class="pt-sum"></div>
@@ -1389,6 +1422,7 @@ function openModal(b, date, time, cat){
   document.getElementById('f-dur').value = String(b ? (b.duration || 60) : 60);
   document.getElementById('f-status').value = b ? b.status : 'new';
   document.getElementById('plan-field').classList.remove('open'); syncSeg();
+  { let v = '1'; try { v = localStorage.getItem('sr_sms') || '1'; } catch(_){} document.getElementById('f-sms').checked = v === '1'; document.getElementById('f-sms-l').style.display = b ? 'none' : ''; }
   document.getElementById('f-cat').value = b ? b.cat : (cat || 'physio');
   { const pf = document.getElementById('f-prog'); pf.value = ''; document.getElementById('fp-start').value = ''; document.getElementById('fp-price').value = ''; const tt = document.getElementById('f-term'); if (tt.options.length) tt.value = '1'; }
   refreshPlanUI();
@@ -1432,6 +1466,33 @@ document.getElementById('st-seg').addEventListener('click', e => {
   document.getElementById('appt-form').requestSubmit();
 });
 document.getElementById('plan-toggle').addEventListener('click', () => document.getElementById('plan-field').classList.toggle('open'));
+// ---------- WhatsApp / Viber ----------
+function notifyText(){
+  const name = document.getElementById('f-name').value.trim();
+  const one = (ds, tm) => { const d = parseYmd(ds); return DAYS_SHORT[dowMon(d)] + ' ' + d.getDate() + '/' + (d.getMonth() + 1) + ' ' + tm; };
+  const tail = ' Θερμοπύλων 1, Άγιος Νικόλαος. Τηλ: 2841089303';
+  if (REP.on && REP.rows.some(r => r.on)) return `Γεια σου ${name}, τα ραντεβού σου στο SportsRehub: ${REP.rows.filter(r => r.on).map(r => one(r.date, r.time)).join(', ')}.` + tail;
+  const ds = document.getElementById('f-date').value, tm = document.getElementById('f-time').value;
+  return `Γεια σου ${name}, το ραντεβού σου στο SportsRehub είναι ${ds && tm ? one(ds, tm) : ''}.` + tail;
+}
+function chatNumber(){
+  let n = document.getElementById('f-phone').value.replace(/\D/g, '').replace(/^00/, '');
+  if (/^69\d{8}$/.test(n)) n = '30' + n;
+  return n;
+}
+function notifyGo(kind){
+  const name = document.getElementById('f-name').value.trim(), n = chatNumber();
+  if (!name || n.length < 10) { toast('Γράψε πρώτα όνομα και τηλέφωνο.'); return; }
+  if (!document.getElementById('f-date').value || !document.getElementById('f-time').value) { toast('Βάλε πρώτα ημερομηνία και ώρα.'); return; }
+  const text = notifyText();
+  if (kind === 'wa') { window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(text), '_blank'); return; }
+  // Το Viber δεν δέχεται έτοιμο κείμενο: το αντιγράφουμε για επικόλληση.
+  try { navigator.clipboard.writeText(text).then(() => toast('Το μήνυμα αντιγράφηκε. Επικόλλησέ το στο Viber.'), () => toast('Άνοιξε το Viber. Γράψε το μήνυμα χειροκίνητα.')); } catch(e){ toast('Άνοιξε το Viber. Γράψε το μήνυμα χειροκίνητα.'); }
+  window.location.href = 'viber://chat?number=%2B' + n;
+}
+document.getElementById('wa-btn').addEventListener('click', () => notifyGo('wa'));
+document.getElementById('vb-btn').addEventListener('click', () => notifyGo('vb'));
+document.getElementById('f-sms').addEventListener('change', e => { try { localStorage.setItem('sr_sms', e.target.checked ? '1' : '0'); } catch(_){} });
 function closeModal(){ modal.style.display = 'none'; editing = null; }
 function setMsg(t){ const el = document.getElementById('modal-msg'); el.textContent = t; el.className = t ? 'err' : ''; }
 document.getElementById('close-btn').addEventListener('click', closeModal);
@@ -1671,7 +1732,7 @@ const GR_HOL = new Set(['2026-12-25','2026-12-26','2027-01-01','2027-01-06','202
 const REP = { on:false, days:new Set(), rows:[] };
 const repEl = id => document.getElementById(id);
 function repReset(isEditing){
-  REP.on = false; REP.rows = []; REP.days = new Set();
+  REP.on = false; REP.rows = []; REP.days = new Set(); repEl('appt-form').classList.remove('rep-open');
   repEl('rep-field').style.display = isEditing ? 'none' : '';
   repEl('rep-body').style.display = 'none';
   repEl('rep-toggle').textContent = '＋ Πολλαπλά ραντεβού (επανάληψη)';
@@ -1720,6 +1781,7 @@ function repRender(){
 }
 repEl('rep-toggle').addEventListener('click', () => {
   REP.on = !REP.on;
+  repEl('appt-form').classList.toggle('rep-open', REP.on);
   repEl('rep-body').style.display = REP.on ? '' : 'none';
   repEl('rep-toggle').textContent = REP.on ? '− Μόνο ένα ραντεβού' : '＋ Πολλαπλά ραντεβού (επανάληψη)';
   if (REP.on) { REP.days = new Set(); repDayChips(); repBuild(); } else { repEl('save-btn').textContent = 'Αποθήκευση'; }
@@ -1801,7 +1863,7 @@ document.getElementById('appt-form').addEventListener('submit', async (e) => {
       if (snTouched && sessNo) await applyBaseline(sessNo, name, phone, cat, date, time, null);
       const { error } = await writeBooking('insert', { slot_id: slotId, full_name: name, phone, reason, language: 'el', session_no: myNo, duration: dur });
       if (error) throw error;
-      sendSms(phone, name, date, time);
+      if (document.getElementById('f-sms').checked) sendSms(phone, name, date, time);
     } else {
       const status = document.getElementById('f-status').value;
       const wasActive = editing.status !== 'cancelled', willBeActive = status !== 'cancelled';
@@ -2273,7 +2335,6 @@ function cardHtml(){
   if (!cats.length) return '<p>Δεν βρέθηκε πελάτης.</p><button class="btn" data-x="close">Κλείσιμο</button>';
   const dmy = d => d ? d.split('-').reverse().join('/') : '—', nm = cats[0].name, ph = cats[0].phone;
   let h = `<div class="kc-head"><div><h2>${escapeHtml(nm)}</h2><small>${escapeHtml(ph || '')}${inactiveMap[key] ? ' · ανενεργός' : ''}</small></div><button class="btn" data-x="close">Κλείσιμο</button></div>`;
-  if (!finUnlocked) h += '<div class="kc-lock">Τα χρήματα είναι κλειδωμένα με το PIN. <button class="btn" data-x="unlock">Ξεκλείδωμα</button></div>';
   cats.forEach(o => {
     const list = bookings.filter(b => b.cat === o.cat && ptKey(b.name, b.phone) === key).sort(chron).reverse();
     h += `<div class="kc-sec">${o.cat === 'gym' ? 'Gym' : 'Physio'}</div><div class="kc-stats"><div><b>${o.done}</b><span>Ήρθε</span></div><div><b>${o.planned}</b><span>Προγραμματισμένες</span></div><div class="${o.canc ? 'bad' : ''}"><b>${o.canc}</b><span>Ακυρώσεις</span></div>${o.pk ? `<div><b>${o.pk.pos} / ${o.pk.n}</b><span>Πακέτο ${o.pk.no}</span></div>` : ''}</div>`;
