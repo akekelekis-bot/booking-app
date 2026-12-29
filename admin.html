@@ -730,6 +730,33 @@
 
   .appt .du{ font-style:normal; font-size:.74em; font-weight:600; opacity:.7; margin-left:5px; flex:none; padding:0 5px; border-radius:999px; background:rgba(0,0,0,.07); }
   .cell.u.busy{ background-image:repeating-linear-gradient(135deg, transparent 0 7px, rgba(120,110,90,.20) 7px 9px) !important; }
+  /* ---------- πακέτα, πελάτες ---------- */
+  .pt-sum{ margin-top:6px; font-size:12.5px; color:var(--ink-soft); line-height:1.5; }
+  .pt-sum b{ color:var(--ink); font-weight:600; }
+  .dots{ display:inline-flex; gap:3px; vertical-align:middle; margin-left:6px; } .dots i{ width:8px; height:8px; border-radius:50%; border:1.5px solid #8A8372; display:block; box-sizing:border-box; } .dots i.d{ background:#8A8372; }
+  .cl-wrap{ max-width:1180px; margin:0 auto; padding:6px 4px 40px; }
+  .cl-tools{ display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin:0 0 12px; font-size:13px; color:var(--ink-soft); }
+  .cl-tools input[type=text]{ border:1px solid var(--line); border-radius:999px; padding:8px 14px; font-family:inherit; font-size:13px; min-width:240px; background:#fff; }
+  .cl-table{ width:100%; border-collapse:separate; border-spacing:0 6px; font-size:13px; }
+  .cl-table th{ text-align:left; font-weight:600; font-size:12px; color:var(--ink-soft); padding:0 10px 2px; }
+  .cl-table td{ background:#fff; padding:10px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); } .cl-table td:first-child{ border-left:1px solid var(--line); border-radius:12px 0 0 12px; } .cl-table td:last-child{ border-right:1px solid var(--line); border-radius:0 12px 12px 0; }
+  .cl-table tr[data-id]{ cursor:pointer; } .cl-table tr[data-id]:hover td{ background:#FBFAF7; }
+  .cl-table td.n{ text-align:center; font-variant-numeric:tabular-nums; } .cl-table th.n{ text-align:center; }
+  .cl-big{ font-weight:700; font-size:15px; }
+  .cl-badge{ display:inline-block; font-size:11px; padding:1px 8px; border-radius:999px; background:#F1EEE6; color:#6E6759; margin-left:6px; }
+  .fin-pk td .dots{ margin-left:0; display:flex; margin-top:5px; }
+  /* ---------- καρτέλα πελάτη ---------- */
+  #card-back .modal{ max-width:780px; width:100%; max-height:92vh; overflow:auto; }
+  .kc-head{ display:flex; justify-content:space-between; gap:12px; align-items:flex-start; margin-bottom:10px; }
+  .kc-head h2{ margin:0 0 2px; } .kc-head small{ color:var(--ink-soft); }
+  .kc-sec{ margin:18px 0 6px; font-size:12px; letter-spacing:.04em; color:var(--ink-soft); font-weight:600; text-transform:uppercase; }
+  .kc-stats{ display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px; }
+  .kc-stats div{ background:#F7F5EF; border-radius:14px; padding:10px 12px; } .kc-stats b{ display:block; font-size:22px; font-variant-numeric:tabular-nums; } .kc-stats span{ font-size:12px; color:var(--ink-soft); }
+  .kc-stats .bad b{ color:#B0472F; }
+  .kc-tbl{ width:100%; border-collapse:collapse; font-size:13px; } .kc-tbl th{ text-align:left; font-size:12px; color:var(--ink-soft); font-weight:600; padding:4px 6px; } .kc-tbl td{ padding:7px 6px; border-top:1px solid var(--line); } .kc-tbl td.r,.kc-tbl th.r{ text-align:right; font-variant-numeric:tabular-nums; }
+  .kc-tbl tr[data-id]{ cursor:pointer; } .kc-tbl tr[data-id]:hover td{ background:#FBFAF7; } .kc-tbl tr.c td{ color:#8A8372; text-decoration:line-through; }
+  .kc-tbl tr.tot td{ font-weight:700; border-top:2px solid var(--line); }
+  .kc-lock{ background:#F7F5EF; border-radius:14px; padding:12px; font-size:13px; }
   /* ---------- πολλαπλά ραντεβού ---------- */
   #rep-body{ margin-top:8px; padding:12px 14px; border:1px solid var(--line); border-radius:16px; background:#FBFAF7; }
   .rep-lbl{ font-size:12px; color:var(--ink-soft); margin-bottom:6px; }
@@ -794,6 +821,67 @@
   .perf .cap-row{ margin:12px 0 0; font-size:13px; line-height:1.55; }
   .perf .cap-row .n{ font-family:Georgia,serif; font-size:22px; }
   .perf .note{ font-size:11.5px; color:#9A917F; margin-top:26px; line-height:1.55; }
+
+  /* ===== Νέα καρτέλα ραντεβού: συμπαγής διάταξη ===== */
+  #modal .modal{ max-width:600px !important; padding:20px 22px 0 !important; }
+  #modal .modal > img{ display:none; }
+  #modal h2{ font-size:19px; margin:0 0 12px; }
+  #appt-form{ display:grid; grid-template-columns:repeat(6,1fr); gap:10px 12px; align-items:start; }
+  #appt-form .field{ margin:0; grid-column:span 6; min-width:0; order:5; }
+  #appt-form .row{ display:contents; }
+  #appt-form .row .field{ grid-column:span 2; order:1; }
+  #appt-form .field label{ font-size:10.5px; margin-bottom:4px; }
+  #appt-form input, #appt-form select, #appt-form textarea{ width:100%; padding:10px 14px; font-size:14px; }
+  #appt-form textarea{ min-height:56px; resize:vertical; }
+  #appt-form .field:has(#f-dur){ grid-column:span 2; order:1; }
+  #appt-form .field:has(#f-name), #appt-form .field:has(#f-phone){ grid-column:span 3; order:2; }
+  #appt-form .field:has(#f-cat), #appt-form .field:has(#f-sn){ grid-column:span 3; order:3; }
+  #appt-form .field:has(#f-sn) input{ max-width:none !important; }
+  #appt-form .field:has(#slot-info){ order:4; } #appt-form .field:has(#slot-info) label{ display:none; }
+  #slot-info{ margin-top:0 !important; min-height:0; }
+  #appt-form .pt-sum{ order:4; grid-column:span 6; margin:0; background:#F7F5EF; border-radius:12px; padding:8px 12px; }
+  #appt-form .pt-sum:empty{ display:none; }
+  #appt-form .field:has(#f-reason){ order:5; }
+  #rep-field{ order:6 !important; } #plan-field{ order:7 !important; }
+  #modal-msg{ order:8; grid-column:span 6; margin:0; }
+  #plan-toggle{ cursor:pointer; user-select:none; margin:0 !important; }
+  #plan-toggle::after{ content:' ▾'; } #plan-field.open #plan-toggle::after{ content:' ▴'; }
+  #plan-field:not(.open) > *:not(label){ display:none !important; }
+  #plan-field, #rep-field{ border-top:1px solid var(--line); padding-top:8px; }
+  .st-seg{ grid-column:span 6; order:0; display:none; gap:8px; }
+  .st-seg.on{ display:grid; grid-template-columns:repeat(3,1fr); }
+  .st-seg button{ border:1.5px solid var(--line); background:#fff; border-radius:14px; padding:11px 8px; font-family:inherit; font-size:14px; font-weight:600; cursor:pointer; color:var(--ink-soft); }
+  .st-seg button[data-st=new].act{ background:#E8D2A8; border-color:#E8D2A8; color:#3a2f1a; }
+  .st-seg button[data-st=completed].act{ background:#B5503C; border-color:#B5503C; color:#fff; }
+  .st-seg button[data-st=cancelled].act{ background:#25252B; border-color:#25252B; color:#fff; }
+  .st-seg button:not(.act):hover{ background:#FBFAF7; }
+  #appt-form .modal-actions{ order:9; grid-column:span 6; position:sticky; bottom:0; background:#fff; margin:0; padding:12px 0 16px; border-top:1px solid var(--line); flex-wrap:nowrap; align-items:center; z-index:2; }
+  #appt-form .modal-actions .btn{ flex:0 0 auto; padding:10px 18px; font-size:13px; }
+  #save-btn{ flex:1 1 auto !important; }
+  #finish-btn{ margin-left:auto; }
+  .toast{ position:fixed; left:50%; bottom:28px; transform:translateX(-50%); background:#25252B; color:#fff; padding:12px 20px; border-radius:999px; font-size:14px; z-index:90; box-shadow:0 8px 30px rgba(0,0,0,.25); max-width:90vw; text-align:center; }
+  @media (max-width:560px){
+    #appt-form .row .field, #appt-form .field:has(#f-dur){ grid-column:span 3; }
+    #appt-form .field:has(#f-dur){ grid-column:span 6; }
+    #appt-form .field:has(#f-name), #appt-form .field:has(#f-phone){ grid-column:span 6; }
+    #appt-form .modal-actions{ flex-wrap:wrap; }
+  }
+
+  /* ===== Χρώματα πλέγματος: Physio και Gym ξεχωρίζουν, ραντεβού πιο απαλά ===== */
+  #modal .modal img{ display:none !important; }
+  .tgrid.uni .cell.u.physio{ background:#F7FAFD !important; }
+  .tgrid.uni .cell.u.gym{ background:#FEF9F0 !important; }
+  .tgrid.uni .cell.u.sat.physio{ background:#F3F7FC !important; } .tgrid.uni .cell.u.sat.gym{ background:#FDF4E5 !important; }
+  .tgrid.uni .cell.u.gym{ border-right:2px solid #EFE3CC !important; }
+  .tgrid.uni .cell.u:hover{ filter:brightness(.97); }
+  .appt.u.physio.new{ background:#fff !important; border:1px solid #C9D8EC !important; color:#2B3A52 !important; }
+  .appt.u.gym.new{ background:#fff !important; border:1px solid #E8CFA6 !important; color:#5A4630 !important; }
+  .tgrid.fit .appt.u.completed{ background:#EAD3CC !important; border-color:#E2C2B8 !important; color:#6B2F20 !important; }
+  .tgrid.fit .appt.u.completed .mk{ color:#B5503C !important; }
+  .tgrid.fit .appt.u.cancelled{ background:#ECECEE !important; border-color:#E0E0E3 !important; color:#85858B !important; }
+  .tgrid.fit .appt.u.cancelled .mk{ color:#85858B !important; }
+  .ag-row.completed{ background:#EAD3CC !important; color:#6B2F20 !important; }
+  .ag-row.cancelled{ background:#ECECEE !important; color:#85858B !important; }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 </head>
@@ -841,7 +929,7 @@
       <label><input type="color" id="col-cancelled"> Ακυρωμένο</label>
       <button type="button" id="col-reset">Επαναφορά χρωμάτων</button>
     </div>
-    <div class="side-foot"><button class="btn perfbtn" id="perf-btn">&#128200; Απόδοση</button><button class="lockbtn" id="fin-btn" title="Οικονομικά" aria-label="Οικονομικά">&#128274;</button><button class="btn ghost" id="logout-btn">Αποσύνδεση</button></div>
+    <div class="side-foot"><button class="btn perfbtn" id="cl-btn">&#128101; Πελάτες</button><button class="btn perfbtn" id="perf-btn">&#128200; Απόδοση</button><button class="lockbtn" id="fin-btn" title="Οικονομικά" aria-label="Οικονομικά">&#128274;</button><button class="btn ghost" id="logout-btn">Αποσύνδεση</button></div>
   </aside>
   <main class="main">
     <div class="toolbar">
@@ -862,11 +950,13 @@
 </div>
 
 <!-- Add / edit appointment -->
+<div class="modal-back" id="card-back"><div class="modal" id="card-body"></div></div>
 <div class="modal-back" id="modal">
   <div class="modal">
     <img src="data:image/png;base64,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" alt="SportsRehub" style="height:44px;display:block;margin:0 0 10px">
     <h2 id="modal-title">Ραντεβού</h2>
     <form id="appt-form">
+      <div class="st-seg" id="st-seg"><button type="button" data-st="new">Νέο</button><button type="button" data-st="completed">✓ Ολοκληρώθηκε</button><button type="button" data-st="cancelled">✕ Ακυρώθηκε</button></div>
       <div class="row">
         <div class="field"><label>Ημερομηνία</label><input type="date" id="f-date" required></div>
         <div class="field"><label>Ώρα</label><input type="time" id="f-time" step="1800" required></div>
@@ -879,18 +969,19 @@
       <div class="field"><label>Διάρκεια</label>
         <select id="f-dur"><option value="60">60 λεπτά</option><option value="90">90 λεπτά</option><option value="45">45 λεπτά</option><option value="30">30 λεπτά</option><option value="120">120 λεπτά</option></select>
       </div>
-      <div class="field"><label>Ώρα · φυσιοθεραπεία 1 άτομο · γυμναστήριο στόχος 3, μέχρι 4</label>
+      <div class="field"><label>Διαθεσιμότητα</label>
         <input type="hidden" id="f-cap" value="4">
         <div id="slot-info" style="font-size:12px;color:var(--ink-soft);margin-top:6px"></div>
       </div>
-      <div class="field"><label>Κατάσταση</label>
+      <div class="field" id="status-field" style="display:none"><label>Κατάσταση</label>
         <select id="f-status">
           <option value="new">Νέο</option>
           <option value="completed">Ολοκληρωμένο</option>
           <option value="cancelled">Ακυρωμένο</option>
         </select>
       </div>
-      <div class="field"><label>Συνεδρία Νο <span style="text-transform:none;letter-spacing:0;opacity:.7">· την ορίζεις εσύ, συνεχίζει μόνη της</span></label><input type="number" id="f-sn" min="1" step="1" placeholder="—" style="max-width:120px"></div>
+      <div class="field"><label>Συνεδρία Νο <span style="text-transform:none;letter-spacing:0;opacity:.7">· αυτόματη · οι ακυρώσεις δεν μετράνε</span></label><input type="number" id="f-sn" min="1" step="1" placeholder="—" style="max-width:120px"></div>
+      <div id="pt-sum" class="pt-sum"></div>
       <div class="field" id="rep-field">
         <button type="button" id="rep-toggle" class="linkbtn">＋ Πολλαπλά ραντεβού (επανάληψη)</button>
         <div id="rep-body" style="display:none">
@@ -902,13 +993,14 @@
           <div id="rep-list" class="rep-list"></div>
         </div>
       </div>
-      <div class="field" id="plan-field"><label>Πλάνο χρέωσης <span style="text-transform:none;letter-spacing:0;opacity:.7">· τι έχετε συμφωνήσει</span></label>
+      <div class="field" id="plan-field"><label id="plan-toggle">Πλάνο χρέωσης <span style="text-transform:none;letter-spacing:0;opacity:.7">· τι έχετε συμφωνήσει</span></label>
         <div id="plan-lock"><button type="button" id="plan-unlock" class="linkbtn">🔒 Ξεκλείδωμα για να δεις / ορίσεις</button></div>
         <div id="plan-body" style="display:none">
           <div id="plan-cur" class="plan-cur"></div>
           <select id="f-prog"></select>
           <div id="plan-custom" style="display:none">
-            <select id="fp-mode"><option value="monthly">Μηνιαίο</option><option value="visit">Ανά επίσκεψη</option></select>
+            <select id="fp-mode"><option value="monthly">Μηνιαίο</option><option value="package">Πακέτο επισκέψεων</option><option value="visit">Ανά επίσκεψη</option></select>
+            <input type="number" id="fp-visits" min="1" step="1" value="8" title="Πόσες επισκέψεις έχει το πακέτο" style="display:none;width:90px">
             <input type="number" id="fp-price" min="0" step="0.5" placeholder="€">
             <select id="fp-pw"><option value="">χωρίς όριο/εβδ.</option><option value="1">1 / εβδ.</option><option value="2">2 / εβδ.</option><option value="3">3 / εβδ.</option><option value="4">4 / εβδ.</option><option value="5">5 / εβδ.</option></select>
           </div>
@@ -920,7 +1012,7 @@
       <div id="modal-msg"></div>
       <div class="modal-actions">
         <button type="submit" class="btn" id="save-btn">Αποθήκευση</button>
-        <button type="button" class="btn ghost" id="finish-btn" style="display:none">Ολοκλήρωση θεραπείας</button>
+        <button type="button" class="btn ghost" id="finish-btn" style="display:none">Τέλος θεραπείας</button>
         <button type="button" class="btn danger" id="delete-btn">Διαγραφή</button>
         <button type="button" class="btn ghost" id="close-btn">Κλείσιμο</button>
       </div>
@@ -1008,6 +1100,9 @@ async function loadInactive(){
   try { const r = await supa.from('patient_status').select('*'); inactiveMap = {}; (r.data || []).forEach(x => { inactiveMap[x.patient_key] = x; }); } catch(e){ inactiveMap = {}; }
 }
 const STALE_DAYS = 90;
+async function loadPlansQuiet(){
+  try { const r = await supa.from('billing_plans').select('*'); if (!r.error) plans = r.data || []; } catch(e){}
+}
 async function loadBookings(){
   const view = document.getElementById('view');
   view.innerHTML = '<div style="padding:40px;text-align:center;color:var(--ink-soft)">Φόρτωση…</div>';
@@ -1041,6 +1136,8 @@ async function loadBookings(){
     cat: b.availability.category === 'gym' ? 'gym' : 'physio'
   }));
   await loadInactive();
+  await loadPlansQuiet();
+  computeVisits();
   render();
 }
 
@@ -1089,14 +1186,68 @@ function renderAgenda(days){
     html += `<div class="ag-day${key===todayKey?' today':''}"><div class="ag-h"><b>${DAYS_LONG[dowMon(d)]} ${d.getDate()} ${MONTHS_SHORT[d.getMonth()]}</b><span>${items.filter(b=>b.status!=='cancelled').length} ραντεβού</span></div>`;
     if (!items.length) html += '<div class="ag-empty">—</div>';
     items.forEach(b => {
-      html += `<button class="appt ag-row ${b.status} ${b.cat}" data-id="${b.id}"><i class="ag-dot">${b.status==='completed'?'✓':b.status==='new'?'●':''}</i><em>${b.time}</em><b>${escapeHtml(b.name)}</b>${b.sessionNo?`<em class="sn">${b.sessionNo}</em>`:''}<span class="ag-cat">${b.cat==='gym'?'Gym':'Physio'}</span></button>`;
+      html += `<button class="appt ag-row ${b.status} ${b.cat}" data-id="${b.id}"><i class="ag-dot">${b.status==='completed'?'✓':b.status==='new'?'●':''}</i><em>${b.time}</em><b>${escapeHtml(b.name)}</b>${b.vno?`<em class="sn">${b.vno}</em>`:''}<span class="ag-cat">${b.cat==='gym'?'Gym':'Physio'}</span></button>`;
     });
     html += `<div class="ag-add"><button class="bcell" data-date="${key}" data-cat="physio">+ Physio</button><button class="bcell" data-date="${key}" data-cat="gym">+ Gym</button></div></div>`;
   });
   html += '</div>';
   document.getElementById('view').innerHTML = html;
 }
+// ---------- αυτόματη αρίθμηση επισκέψεων ----------
+// Ο αριθμός κάθε ραντεβού βγαίνει από τη σειρά των ενεργών ραντεβού του πελάτη (ανά τμήμα).
+// Οι ακυρωμένες δεν μετράνε: το επόμενο παίρνει τον ίδιο αριθμό. Η αρχή (π.χ. 1 ή 14) είναι ο αριθμός
+// που έχει το πρώτο ραντεβού του πελάτη στο πεδίο «Συνεδρία Νο».
+const chron = (a, b) => (a.date + ' ' + a.time).localeCompare(b.date + ' ' + b.time) || String(a.id).localeCompare(String(b.id));
+const nowStr = () => { const t = new Date(); return ymd(t) + ' ' + pad(t.getHours()) + ':' + pad(t.getMinutes()); };
+const isPkgPlan = p => !!p && p.mode === 'package';
+const pkgPlanFor = b => plans.find(p => isPkgPlan(p) && p.cat === b.cat && p.patient_key === ptKey(b.name, b.phone) && b.date >= p.start_date && (!p.end_date || b.date <= p.end_date)) || null;
+function groupOf(name, phone, cat){ const k = ptKey(name, phone); return bookings.filter(b => b.cat === cat && ptKey(b.name, b.phone) === k).sort(chron); }
+function baseOf(g){ return g.length ? (g[0].sessionNo || 1) : 1; }
+function projNo(name, phone, cat, date, time, exId){
+  const g = groupOf(name, phone, cat).filter(b => b.id !== exId), dt = date + ' ' + time;
+  return baseOf(g) + g.filter(b => b.status !== 'cancelled' && (b.date + ' ' + b.time) < dt).length;
+}
+function computeVisits(){
+  const groups = {};
+  bookings.forEach(b => { b.vno = null; b.pkgNo = null; b.pkgPos = null; b.pkgN = null; (groups[ptKey(b.name, b.phone) + '|' + b.cat] ||= []).push(b); });
+  Object.values(groups).forEach(g => {
+    g.sort(chron);
+    let n = baseOf(g) - 1;
+    g.forEach(b => { if (b.status !== 'cancelled') { n++; b.vno = n; } });
+    const pl = plans.find(p => isPkgPlan(p) && p.cat === g[0].cat && p.patient_key === ptKey(g[0].name, g[0].phone));
+    if (pl) {
+      const N = +pl.pkg_visits || 8; let i = 0;
+      g.forEach(b => { if (b.status !== 'cancelled' && b.date >= pl.start_date && (!pl.end_date || b.date <= pl.end_date)) { b.pkgNo = Math.floor(i / N) + 1; b.pkgPos = i % N + 1; b.pkgN = N; i++; } });
+    }
+  });
+}
+function ptStats(key){
+  const out = {}, now = nowStr();
+  bookings.filter(b => ptKey(b.name, b.phone) === key).forEach(b => {
+    const o = out[b.cat] ||= { cat: b.cat, name: b.name, phone: b.phone, done: 0, planned: 0, canc: 0, last: null, first: null, lastB: null, lastNo: null, pk: null };
+    if (b.status === 'cancelled') { o.canc++; return; }
+    const isDone = b.status === 'completed' || (b.date + ' ' + b.time) <= now;
+    if (isDone) { o.done++; o.lastNo = Math.max(o.lastNo || 0, b.vno || 0); } else o.planned++;
+    if (!o.first || b.date < o.first) o.first = b.date;
+    if (!o.last || (b.date + b.time) > (o.last + (o.lastTime || ''))) { o.last = b.date; o.lastTime = b.time; o.lastB = b; }
+    if (b.pkgNo) o.pk = { no: b.pkgNo, pos: Math.max(o.pk && o.pk.no === b.pkgNo ? o.pk.pos : 0, b.pkgPos), n: b.pkgN };
+  });
+  return out;
+}
+function ptSumHtml(name, phone){
+  if (!name && !phone) return '';
+  const st = ptStats(ptKey(name, phone)), cats = Object.values(st); if (!cats.length) return 'Νέος πελάτης · πρώτη επίσκεψη.';
+  return cats.map(o => `<b>${o.cat === 'gym' ? 'Gym' : 'Physio'}</b> · έγιναν <b>${o.done}</b> · προγραμματισμένες ${o.planned} · ακυρώσεις ${o.canc}` + (o.pk ? ` · πακέτο ${o.pk.no}: <b>${o.pk.pos} / ${o.pk.n}</b>` : '')).join('<br>');
+}
+function refreshPtSum(){
+  const el = document.getElementById('pt-sum'); if (!el) return;
+  const n = document.getElementById('f-name').value.trim(), ph = document.getElementById('f-phone').value.trim();
+  el.innerHTML = ptSumHtml(n, ph) + ((n || ph) && bookings.some(b => ptKey(b.name, b.phone) === ptKey(n, ph)) ? ' <a href="#" data-card="' + escapeHtml(ptKey(n, ph)) + '" class="linkbtn">Άνοιγμα καρτέλας</a>' : '');
+}
+document.addEventListener('click', e => { const a = e.target.closest('a[data-card]'); if (!a) return; e.preventDefault(); closeModal(); openCard(a.dataset.card); });
 function render(){
+  computeVisits();
+  if (clientsOn) { renderClients(); return; }
   if (perfOn) { renderPerf(); return; }
   if (financeOn) { renderFinance(); return; }
   document.querySelectorAll('#mode-seg button').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
@@ -1109,7 +1260,7 @@ function render(){
 
 function renderTimetable(allDays){
   setLabel(allDays);
-  const days = allDays.length === 1 ? allDays : allDays.filter(d => dowMon(d) !== 6);   // no Sunday
+  const days = allDays.length === 1 ? allDays : allDays.filter(d => dowMon(d) !== 6 && !(dowMon(d) === 5 && !bookings.some(b => b.date === ymd(d))));   // no Sunday· Saturday only when it has appointments
   const keys = days.map(ymd), todayKey = ymd(new Date());
   const FIRST = 9*60, LAST = 21*60 + 30;                                                 // rows 09:00 … 22:00
   const CATS = [['physio','Physio'],['gym','Gym']];
@@ -1132,7 +1283,7 @@ function renderTimetable(allDays){
       CATS.forEach(([c]) => {
         const items = (map[key + '|' + c + '|' + k] || []).slice().sort((x,y) => x.time.localeCompare(y.time) || x.name.localeCompare(y.name));
         html += `<div class="cell u ${c}${c==='physio'?' first':''}${dowMon(d)===5?' sat':''}${k%60?' halfrow':''}${busy.has(key + '|' + c + '|' + k)?' busy':''}" data-date="${key}" data-time="${hh}:${mm}" data-cat="${c}">` +
-          items.map(b => `<button class="appt u ${b.cat} ${b.status}" data-id="${b.id}" title="${escapeHtml(b.time+' · '+b.name+(b.sessionNo?' · Συνεδρία '+b.sessionNo:'')+' · '+b.duration+'΄ · '+b.phone+(b.reason?' · '+b.reason:''))}"><i class="mk">${b.status==='completed'?'✓':b.status==='new'?'●':''}</i><b>${b.time!==hh+':'+mm?b.time+' ':''}${escapeHtml(b.name)}</b>${b.sessionNo?`<em class="sn">${b.sessionNo}</em>`:''}${b.duration&&b.duration!==60?`<em class="du">${b.duration}΄</em>`:''}<span class="pen" title="Επεξεργασία">✎</span></button>`).join('') +
+          items.map(b => `<button class="appt u ${b.cat} ${b.status}" data-id="${b.id}" title="${escapeHtml(b.time+' · '+b.name+(b.vno?' · Συνεδρία '+b.vno:'')+(b.pkgNo?' · πακέτο '+b.pkgNo+' ('+b.pkgPos+'/'+b.pkgN+')':'')+' · '+b.duration+'΄ · '+b.phone+(b.reason?' · '+b.reason:''))}"><i class="mk">${b.status==='completed'?'✓':b.status==='new'?'●':''}</i><b>${b.time!==hh+':'+mm?b.time+' ':''}${escapeHtml(b.name)}</b>${b.vno?`<em class="sn">${b.vno}</em>`:''}${b.duration&&b.duration!==60?`<em class="du">${b.duration}΄</em>`:''}<span class="pen" title="Επεξεργασία">✎</span></button>`).join('') +
           `<em class="plus">+</em></div>`;
       });
     });
@@ -1187,7 +1338,7 @@ document.addEventListener('click', e => { if (!e.target.closest('.search')) resE
 // ---------- navigation ----------
 document.getElementById('mode-seg').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  financeOn = false; perfOn = false; mode = b.dataset.mode; render();
+  financeOn = false; perfOn = false; clientsOn = false; mode = b.dataset.mode; render();
 });
 function step(dir){
   if (mode === 'day') anchor = addDays(anchor, dir);
@@ -1218,7 +1369,7 @@ document.getElementById('view').addEventListener('click', e => {
 });
 document.getElementById('vt-seg').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  financeOn = false; perfOn = false; viewType = b.dataset.vt; try { localStorage.setItem('sr_vt2', viewType); } catch(_){}
+  financeOn = false; perfOn = false; clientsOn = false; viewType = b.dataset.vt; try { localStorage.setItem('sr_vt2', viewType); } catch(_){}
   if (mode === 'month') mode = 'week';
   render();
 });
@@ -1234,16 +1385,18 @@ function openModal(b, date, time, cat){
   document.getElementById('f-name').value = b ? b.name : '';
   document.getElementById('f-phone').value = b ? b.phone : '';
   document.getElementById('f-reason').value = b ? b.reason : '';
-  { const sn = document.getElementById('f-sn'); sn.dataset.touched = ''; sn.value = b ? (b.sessionNo || '') : ''; }
+  { const sn = document.getElementById('f-sn'); sn.dataset.touched = ''; sn.value = b ? (b.vno || '') : ''; }
   document.getElementById('f-dur').value = String(b ? (b.duration || 60) : 60);
   document.getElementById('f-status').value = b ? b.status : 'new';
+  document.getElementById('plan-field').classList.remove('open'); syncSeg();
   document.getElementById('f-cat').value = b ? b.cat : (cat || 'physio');
   { const pf = document.getElementById('f-prog'); pf.value = ''; document.getElementById('fp-start').value = ''; document.getElementById('fp-price').value = ''; const tt = document.getElementById('f-term'); if (tt.options.length) tt.value = '1'; }
   refreshPlanUI();
   syncLock();
   refreshSlotInfo();
+  refreshPtSum(); if (!b) suggestSn();
   document.getElementById('delete-btn').style.display = b ? '' : 'none';
-  { const fb = document.getElementById('finish-btn'); fb.style.display = b ? '' : 'none'; fb.textContent = b && inactiveMap[ptKey(b.name, b.phone)] ? 'Επανενεργοποίηση ασθενή' : 'Ολοκλήρωση θεραπείας'; }
+  { const fb = document.getElementById('finish-btn'); fb.style.display = b ? '' : 'none'; fb.textContent = b && inactiveMap[ptKey(b.name, b.phone)] ? 'Επανενεργοποίηση ασθενή' : 'Τέλος θεραπείας'; }
   setMsg('');
   repReset(!!b);
   modal.style.display = 'flex';
@@ -1257,6 +1410,28 @@ function syncLock(){
   if (lock) document.getElementById('f-cat').value = editing.cat;
 }
 document.getElementById('f-status').addEventListener('change', syncLock);
+function syncSeg(){
+  const sg = document.getElementById('st-seg'), v = document.getElementById('f-status').value;
+  sg.classList.toggle('on', !!editing);
+  sg.querySelectorAll('button').forEach(b => b.classList.toggle('act', b.dataset.st === v));
+}
+document.getElementById('f-status').addEventListener('change', syncSeg);
+function toast(t){ const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 5200); }
+// Ένα πάτημα στην κατάσταση αποθηκεύει αμέσως το ραντεβού.
+document.getElementById('st-seg').addEventListener('click', e => {
+  const b = e.target.closest('button[data-st]'); if (!b || !editing) return;
+  const sel = document.getElementById('f-status'); if (sel.value === b.dataset.st) return;
+  const ex = editing, oldNo = ex.vno, st = b.dataset.st, dateOf = ex.date;
+  sel.value = st; syncLock(); syncSeg();
+  window.__afterSave = () => {
+    const g = groupOf(ex.name, ex.phone, ex.cat).filter(x => x.status !== 'cancelled' && (x.date + ' ' + x.time) > (dateOf + ' ' + ex.time));
+    if (st === 'completed') toast('Ολοκληρώθηκε' + (oldNo ? ' · Νο ' + oldNo : ''));
+    else if (st === 'cancelled') toast('Ακυρώθηκε.' + (g.length ? ' Η επόμενη επίσκεψη (' + g[0].date.split('-').reverse().slice(0, 2).join('/') + ') παίρνει το Νο ' + g[0].vno + '.' : ' Η αρίθμηση δεν αλλάζει.'));
+    else toast('Ξαναγύρισε σε «Νέο»' + (oldNo ? ' · Νο ' + oldNo : ''));
+  };
+  document.getElementById('appt-form').requestSubmit();
+});
+document.getElementById('plan-toggle').addEventListener('click', () => document.getElementById('plan-field').classList.toggle('open'));
 function closeModal(){ modal.style.display = 'none'; editing = null; }
 function setMsg(t){ const el = document.getElementById('modal-msg'); el.textContent = t; el.className = t ? 'err' : ''; }
 document.getElementById('close-btn').addEventListener('click', closeModal);
@@ -1350,20 +1525,22 @@ let programs = [
   { id:'v40', label:'Physio · ανά επίσκεψη · 40 €', mode:'visit', price:40, pw:null },
   { id:'v50', label:'Physio · ανά επίσκεψη · 50 €', mode:'visit', price:50, pw:null },
   { id:'v15', label:'Gym · ανά επίσκεψη · 15 €', mode:'visit', price:15, pw:null },
+  { id:'k8', label:'Gym · πακέτο 8 επισκέψεων · 100 € (≈12,5 € / επίσκεψη)', mode:'package', price:100, pw:null, visits:8 },
   { id:'m2', label:'Gym · μηνιαίο · 2 / εβδομάδα · 100 € (≈12,5 € / συνεδρία)', mode:'monthly', price:100, pw:2 },
   { id:'m3', label:'Gym · μηνιαίο · 3 / εβδομάδα · 100 €', mode:'monthly', price:100, pw:3 }
 ];
 try { const pr = JSON.parse(localStorage.getItem('sr_programs') || 'null'); if (Array.isArray(pr) && pr.length) programs = pr; } catch(e){}
 const isVisitPlan = p => p && p.mode === 'visit';
+const isMonthPlan = p => !!p && p.mode !== 'visit' && p.mode !== 'package';
 const planOf = (name, phone, cat) => plans.find(p => p.patient_key === ptKey(name, phone) && p.cat === cat) || null;
-const planText = p => !p ? 'Δεν έχει οριστεί πλάνο.' : (isVisitPlan(p) ? 'Ανά επίσκεψη · ' + money(p.price) : 'Μηνιαίο · ' + money(p.price) + (p.per_week ? ' · ' + p.per_week + ' / εβδομάδα' : '') + (+p.term_months > 1 ? ' · πακέτο ' + p.term_months + ' μηνών ' + money(p.term_total) + ' από ' + parseYmd(p.term_start).toLocaleDateString('el-GR') : '') + ' · από ' + parseYmd(p.start_date).toLocaleDateString('el-GR'));
+const planText = p => !p ? 'Δεν έχει οριστεί πλάνο.' : isPkgPlan(p) ? 'Πακέτο ' + (p.pkg_visits || 8) + ' επισκέψεων · ' + money(p.price) : (isVisitPlan(p) ? 'Ανά επίσκεψη · ' + money(p.price) : 'Μηνιαίο · ' + money(p.price) + (p.per_week ? ' · ' + p.per_week + ' / εβδομάδα' : '') + (+p.term_months > 1 ? ' · πακέτο ' + p.term_months + ' μηνών ' + money(p.term_total) + ' από ' + parseYmd(p.term_start).toLocaleDateString('el-GR') : '') + ' · από ' + parseYmd(p.start_date).toLocaleDateString('el-GR'));
 async function refreshPlanUI(){
   const lock = document.getElementById('plan-lock'), body = document.getElementById('plan-body');
   if (!finUnlocked) { lock.style.display = ''; body.style.display = 'none'; return; }
   lock.style.display = 'none'; body.style.display = '';
   const name = document.getElementById('f-name').value.trim(), phone = document.getElementById('f-phone').value.trim(), cat = document.getElementById('f-cat').value;
   const cur = (name || phone) ? planOf(name, phone, cat) : null;
-  document.getElementById('plan-cur').textContent = billErr ? 'Χρειάζεται το admin-billing.sql στο Supabase.' : planText(cur);
+  { const pk = cur && isPkgPlan(cur) ? pkgList(cur).slice(-1)[0] : null; document.getElementById('plan-cur').textContent = billErr ? 'Χρειάζεται το admin-billing.sql στο Supabase.' : planText(cur) + (pk ? ' · τρέχον πακέτο ' + pk.no + ': ' + pk.visits.length + ' / ' + pk.n : ''); }
   const sel = document.getElementById('f-prog'), keep = sel.value;
   sel.innerHTML = '<option value="">' + (cur ? '— χωρίς αλλαγή —' : '— χωρίς πλάνο —') + '</option>' + programs.map(p => `<option value="${p.id}">${escapeHtml(p.label)}</option>`).join('') + '<option value="other">Άλλο…</option>';
   sel.value = [...sel.options].some(o => o.value === keep) ? keep : '';
@@ -1373,30 +1550,36 @@ function syncPlanForm(){
   const v = document.getElementById('f-prog').value;
   document.getElementById('plan-custom').style.display = v === 'other' ? 'flex' : 'none';
   const st = document.getElementById('fp-start'), l = document.getElementById('plan-start-l');
-  const monthly = v && (v === 'other' ? document.getElementById('fp-mode').value === 'monthly' : (programs.find(p => p.id === v) || {}).mode === 'monthly');
-  l.style.display = monthly ? '' : 'none';
+  const pm = v === 'other' ? document.getElementById('fp-mode').value : (programs.find(p => p.id === v) || {}).mode;
+  const monthly = v && pm === 'monthly', counting = v && (pm === 'monthly' || pm === 'package');
+  document.getElementById('fp-visits').style.display = v === 'other' && pm === 'package' ? '' : 'none';
+  document.getElementById('fp-pw').style.display = v === 'other' && pm === 'package' ? 'none' : '';
+  l.style.display = counting ? '' : 'none';
   const ts = document.getElementById('f-term'); if (!ts.options.length) ts.innerHTML = termOptions(); ts.style.display = monthly ? '' : 'none'; if (!monthly) ts.value = '1';
-  if (monthly && !st.value) st.value = document.getElementById('f-date').value || ymd(new Date());
+  if (counting && !st.value) st.value = document.getElementById('f-date').value || ymd(new Date());
 }
 async function applyPlan(name, phone, cat, date){
   if (!finUnlocked) return;
   const v = document.getElementById('f-prog').value; if (!v) return;
   let want;
-  if (v === 'other') want = { mode:document.getElementById('fp-mode').value, price:+document.getElementById('fp-price').value || 0, pw:parseInt(document.getElementById('fp-pw').value, 10) || null };
-  else { const pr = programs.find(p => p.id === v); if (!pr) return; want = { mode:pr.mode, price:pr.price, pw:pr.pw }; }
+  if (v === 'other') want = { mode:document.getElementById('fp-mode').value, price:+document.getElementById('fp-price').value || 0, pw:parseInt(document.getElementById('fp-pw').value, 10) || null, visits:parseInt(document.getElementById('fp-visits').value, 10) || 8 };
+  else { const pr = programs.find(p => p.id === v); if (!pr) return; want = { mode:pr.mode, price:pr.price, pw:pr.pw, visits:pr.visits || null }; }
   const start = document.getElementById('fp-start').value || date;
   const ex = planOf(name, phone, cat), pwv = want.mode === 'monthly' ? want.pw : null;
+  const pkgF = want.mode === 'package' ? { pkg_visits: want.visits || 8 } : {};
   const tm = want.mode === 'monthly' ? (parseInt(document.getElementById('f-term').value, 10) || 1) : 1, tdef = TERMS.find(x => x.m === tm) || TERMS[0];
   const termF = tm > 1 ? { term_months:tm, term_total:tdef.total, term_start:start } : { term_months:1, term_total:null, term_start:null };
   if (ex) {
-    if ((ex.mode || 'monthly') === want.mode && +ex.price === want.price && (ex.per_week || null) === pwv && tm === 1 && (+ex.term_months || 1) === 1 && !ex.end_date) return;
-    if ((ex.mode || 'monthly') === want.mode && +ex.price === want.price && (ex.per_week || null) === pwv && tm > 1 && +ex.term_months === tm && ex.term_start === start && !ex.end_date) return;
-    if (!isVisitPlan(ex)) { const t = new Date(); await freezeMonths(ex, t.getFullYear(), t.getMonth()); }
-    const { error } = await supa.from('billing_plans').update({ mode:want.mode, price:want.price, per_week:pwv, end_date:null, ...termF, ...(want.mode === 'monthly' && isVisitPlan(ex) ? { start_date:start } : {}) }).eq('id', ex.id);
-    if (error) { console.error(error); alert('Το πλάνο δεν αποθηκεύτηκε. Έχεις τρέξει το admin-billing.sql;'); return; }
+    if (want.mode === 'package' && ex.mode === 'package' && +ex.price === want.price && (+ex.pkg_visits || 8) === (want.visits || 8) && !ex.end_date) return;
+    if ((ex.mode || 'monthly') === want.mode && want.mode !== 'package' && +ex.price === want.price && (ex.per_week || null) === pwv && tm === 1 && (+ex.term_months || 1) === 1 && !ex.end_date) return;
+    if ((ex.mode || 'monthly') === want.mode && want.mode !== 'package' && +ex.price === want.price && (ex.per_week || null) === pwv && tm > 1 && +ex.term_months === tm && ex.term_start === start && !ex.end_date) return;
+    if (isMonthPlan(ex)) { const t = new Date(); await freezeMonths(ex, t.getFullYear(), t.getMonth()); }
+    if (isPkgPlan(ex)) await freezePkgs(ex);
+    const { error } = await supa.from('billing_plans').update({ mode:want.mode, price:want.price, per_week:pwv, end_date:null, ...termF, ...pkgF, ...(want.mode !== 'visit' && (ex.mode || 'monthly') !== want.mode ? { start_date:start } : {}) }).eq('id', ex.id);
+    if (error) { console.error(error); alert('Το πλάνο δεν αποθηκεύτηκε. Έχεις τρέξει το admin-billing.sql και το admin-packages.sql;'); return; }
   } else {
-    const { error } = await supa.from('billing_plans').insert({ patient_key:ptKey(name, phone), name, cat, mode:want.mode, price:want.price, per_week:pwv, start_date:start, ...termF });
-    if (error) { console.error(error); alert('Το πλάνο δεν αποθηκεύτηκε. Έχεις τρέξει το admin-billing.sql;'); return; }
+    const { error } = await supa.from('billing_plans').insert({ patient_key:ptKey(name, phone), name, cat, mode:want.mode, price:want.price, per_week:pwv, start_date:start, ...termF, ...pkgF });
+    if (error) { console.error(error); alert('Το πλάνο δεν αποθηκεύτηκε. Έχεις τρέξει το admin-billing.sql και το admin-packages.sql;'); return; }
   }
   await loadPayments();
 }
@@ -1404,21 +1587,26 @@ document.getElementById('plan-unlock').addEventListener('click', async () => { i
 document.getElementById('f-prog').addEventListener('change', syncPlanForm);
 document.getElementById('fp-mode').addEventListener('change', syncPlanForm);
 ['f-name','f-phone','f-cat'].forEach(id => document.getElementById(id).addEventListener('change', refreshPlanUI));
-function nextSession(name, phone){
-  const k = ptKey(name, phone);
-  const nums = bookings.filter(b => b.status !== 'cancelled' && b.sessionNo && ptKey(b.name, b.phone) === k).map(b => b.sessionNo);
-  return nums.length ? Math.max(...nums) + 1 : 1;
-}
 function suggestSn(){
   if (editing) return;
   const sn = document.getElementById('f-sn'); if (sn.dataset.touched) return;
   const name = document.getElementById('f-name').value.trim(), phone = document.getElementById('f-phone').value.trim();
   if (!name && !phone) { sn.value = ''; return; }
-  sn.value = nextSession(name, phone);
+  const date = document.getElementById('f-date').value || ymd(new Date()), time = document.getElementById('f-time').value || '00:00', cat = document.getElementById('f-cat').value;
+  sn.value = projNo(name, phone, cat, date, time, null);
   if (typeof REP !== 'undefined' && REP.on) repRender();
 }
+// Αν άλλαξες χειροκίνητα τον αριθμό, η αρχή της αρίθμησης του πελάτη προσαρμόζεται ώστε αυτό το ραντεβού να πάρει τον αριθμό που έγραψες.
+async function applyBaseline(entered, name, phone, cat, date, time, exId){
+  const g = groupOf(name, phone, cat).filter(b => b.id !== exId); if (!g.length) return;
+  const before = g.filter(b => b.status !== 'cancelled' && (b.date + ' ' + b.time) < date + ' ' + time).length;
+  const want = entered - before;
+  if ((date + ' ' + time) < (g[0].date + ' ' + g[0].time)) return;   // αυτό το ραντεβού γίνεται το πρώτο: η τιμή αποθηκεύεται πάνω του
+  if (want >= 1 && want !== (g[0].sessionNo || 1)) await writeBooking('update', { session_no: want }, g[0].id);
+}
 document.getElementById('f-sn').addEventListener('input', e => { e.target.dataset.touched = '1'; });
-['f-name','f-phone'].forEach(id => document.getElementById(id).addEventListener('change', suggestSn));
+['f-name','f-phone','f-cat','f-date','f-time'].forEach(id => document.getElementById(id).addEventListener('change', () => { suggestSn(); refreshPtSum(); }));
+['f-name','f-phone'].forEach(id => document.getElementById(id).addEventListener('input', refreshPtSum));
 function patientList(){
   const m = new Map();
   bookings.slice().sort((x, y) => (y.date + y.time).localeCompare(x.date + x.time)).forEach(b => {
@@ -1444,7 +1632,7 @@ function showSug(boxId, list){
   box.style.display = 'block'; box._list = list;
 }
 function pickPatient(p){
-  document.getElementById('f-name').value = p.name; document.getElementById('f-phone').value = p.phone; suggestSn(); refreshPlanUI();
+  document.getElementById('f-name').value = p.name; document.getElementById('f-phone').value = p.phone; suggestSn(); refreshPtSum(); refreshPlanUI();
   ['pt-sug','pt-sug2'].forEach(i => { const b = document.getElementById(i); b.style.display = 'none'; b.innerHTML = ''; });
   document.getElementById('f-reason').focus();
 }
@@ -1519,10 +1707,10 @@ function repBuild(){
   repRender();
 }
 function repRender(){
-  const base = parseInt(repEl('f-sn').value, 10) || null;
+  const nm = repEl('f-name').value.trim(), ph = repEl('f-phone').value.trim(), ct = repEl('f-cat').value;
   let idx = 0;
   repEl('rep-list').innerHTML = REP.rows.map((r, i) => {
-    const sn = r.on && base ? 'Νο ' + (base + idx++) : '';
+    const sn = r.on && (nm || ph) ? 'Νο ' + (projNo(nm, ph, ct, r.date, r.time, null) + idx++) : '';
     const d = parseYmd(r.date);
     return `<div class="rep-row ${r.chk.k === 'bad' ? 'bad' : r.chk.k === 'warn' ? 'warn' : ''} ${r.on ? '' : 'off'}"><input type="checkbox" data-i="${i}" ${r.on ? 'checked' : ''}><b>${DAYS_SHORT[dowMon(d)]} ${d.getDate()} ${MONTHS_SHORT[d.getMonth()]}</b><input type="time" step="1800" data-t="${i}" value="${r.time}"><span class="st">${sn ? `<i>${sn} ·</i>` : ""}${r.chk.t}</span></div>`;
   }).join('');
@@ -1552,7 +1740,8 @@ async function saveSeries(f){
   const rows = REP.rows.filter(r => r.on);
   if (!rows.length) { setMsg('Επίλεξε τουλάχιστον ένα ραντεβού.'); return; }
   const btn = repEl('save-btn'); btn.disabled = true; btn.textContent = 'Αποθήκευση…'; setMsg('');
-  const ok = [], fail = []; let sn = f.sessNo;
+  const ok = [], fail = [];
+  if (f.snTouched && f.sessNo) await applyBaseline(f.sessNo, f.name, f.phone, f.cat, rows[0].date, rows[0].time, null);
   try { localStorage.setItem('sr_lastcat', f.cat); } catch(_){}
   try {
     for (const r of rows) {
@@ -1561,9 +1750,9 @@ async function saveSeries(f){
       try {
         const slotId = await claimSlot(r.date, r.time, null, f.cat, 4);
         if (!slotId) { fail.push({ r, why: 'πιασμένο' }); continue; }
-        const { error } = await writeBooking('insert', { slot_id: slotId, full_name: f.name, phone: f.phone, reason: f.reason, language: 'el', session_no: sn, duration: f.dur });
+        const { error } = await writeBooking('insert', { slot_id: slotId, full_name: f.name, phone: f.phone, reason: f.reason, language: 'el', session_no: (f.snTouched && f.sessNo && !ok.length ? f.sessNo : projNo(f.name, f.phone, f.cat, r.date, r.time, null) + ok.length), duration: f.dur });
         if (error) throw error;
-        ok.push(r); if (sn) sn++;
+        ok.push(r);
       } catch (err) { console.error(err); fail.push({ r, why: 'σφάλμα' }); }
     }
     if (ok.length && repEl('rep-sms').checked) sendSmsMulti(f.phone, f.name, ok);
@@ -1597,9 +1786,9 @@ document.getElementById('appt-form').addEventListener('submit', async (e) => {
     if (pk >= GYM_TARGET && !confirm('Θα είναι το 4ο άτομο στο γυμναστήριο αυτή την ώρα (ο στόχος είναι ' + GYM_TARGET + '). Να συνεχίσω;')) return false;
     return true;
   };
-  const sessNo = parseInt(document.getElementById('f-sn').value, 10) || null;
+  const sessNo = parseInt(document.getElementById('f-sn').value, 10) || null, snTouched = !!document.getElementById('f-sn').dataset.touched;
   if (!date || !time || !name || !phone) { setMsg('Συμπλήρωσε ημερομηνία, ώρα, όνομα και τηλέφωνο.'); return; }
-  if (!editing && REP.on) { await saveSeries({ date, time, name, phone, reason, cat, dur, sessNo }); return; }
+  if (!editing && REP.on) { await saveSeries({ date, time, name, phone, reason, cat, dur, sessNo, snTouched }); return; }
 
   const btn = document.getElementById('save-btn');
   btn.disabled = true; btn.textContent = 'Αποθήκευση…'; setMsg('');
@@ -1608,7 +1797,9 @@ document.getElementById('appt-form').addEventListener('submit', async (e) => {
       if (!capOk()) return;
       const slotId = await claimSlot(date, time, null, cat, cap);
       if (!slotId) { setMsg(fullMsg); return; }
-      const { error } = await writeBooking('insert', { slot_id: slotId, full_name: name, phone, reason, language: 'el', session_no: sessNo, duration: dur });
+      const myNo = snTouched && sessNo ? sessNo : projNo(name, phone, cat, date, time, null);
+      if (snTouched && sessNo) await applyBaseline(sessNo, name, phone, cat, date, time, null);
+      const { error } = await writeBooking('insert', { slot_id: slotId, full_name: name, phone, reason, language: 'el', session_no: myNo, duration: dur });
       if (error) throw error;
       sendSms(phone, name, date, time);
     } else {
@@ -1631,7 +1822,8 @@ document.getElementById('appt-form').addEventListener('submit', async (e) => {
         moved = date !== editing.date || time !== editing.time || cat !== editing.cat;
       }
       const upd = { slot_id: slotId, full_name: name, phone, reason, status };
-      upd.session_no = sessNo; upd.duration = dur;
+      upd.duration = dur;
+      if (snTouched && sessNo) { upd.session_no = sessNo; await applyBaseline(sessNo, name, phone, cat, date, time, editing.id); }
       let { error } = await writeBooking('update', upd, editing.id);
       if (error) throw error;
       if (wasActive && !willBeActive) { if (regularOld) await releaseSlot(editing.slotId, editing.date, editing.time, editing.cat); }
@@ -1646,6 +1838,7 @@ document.getElementById('appt-form').addEventListener('submit', async (e) => {
     closeModal();
     anchor = parseYmd(date);
     await loadBookings();
+    if (window.__afterSave) { const f = window.__afterSave; window.__afterSave = null; f(); }
   } catch (err) {
     console.error(err);
     setMsg(/slot_full/.test(String(err && (err.message || err))) ? 'Το slot είναι πλήρες.' : 'Κάτι πήγε στραβά. Δοκίμασε ξανά.');
@@ -1685,7 +1878,7 @@ document.getElementById('delete-btn').addEventListener('click', async () => {
 
 
 // ---------- finance (hidden, PIN-locked) ----------
-let financeOn = false, finUnlocked = false, payments = {}, finLoadError = false, plans = [], mpay = {}, billErr = false;
+let financeOn = false, finUnlocked = false, payments = {}, finLoadError = false, plans = [], mpay = {}, billErr = false, ppay = {}, pkgErr = false, clientsOn = false;
 const METHODS = { cash:'Μετρητά', card:'Κάρτα', bank:'Τράπεζα' };
 let priceList = { physio:[20,25,30,40,50], gym:[80,160,240] };
 try { const pl = JSON.parse(localStorage.getItem('sr_pricelist3') || 'null'); if (pl && pl.physio && pl.gym) priceList = pl; } catch(e){}
@@ -1706,7 +1899,7 @@ async function askPin(){
 }
 async function openFinance(){
   if (!finUnlocked) { if (!await askPin()) return; finUnlocked = true; }
-  financeOn = true; perfOn = false; mode = 'month'; anchor = new Date(anchor.getFullYear(), anchor.getMonth(), 1);
+  financeOn = true; perfOn = false; clientsOn = false; mode = 'month'; anchor = new Date(anchor.getFullYear(), anchor.getMonth(), 1);
   document.querySelectorAll('#mode-seg button').forEach(b => b.classList.remove('active'));
   await loadPayments(); render();
 }
@@ -1718,8 +1911,34 @@ async function loadPayments(){
   const r2 = await supa.from('billing_plans').select('*'), r3 = await supa.from('month_payments').select('*');
   billErr = !!(r2.error || r3.error); plans = r2.data || []; mpay = {};
   (r3.data || []).forEach(r => { mpay[r.patient_key + '|' + r.cat + '|' + r.month] = r; });
+  const r4 = await supa.from('package_payments').select('*'); pkgErr = !!r4.error; ppay = {};
+  (r4.data || []).forEach(r => { ppay[r.patient_key + '|' + r.cat + '|' + r.pkg_no] = r; });
+  computeVisits();
 }
-const monthlyPlans = () => plans.filter(p => !isVisitPlan(p));
+const monthlyPlans = () => plans.filter(isMonthPlan);
+// ---- πακέτα επισκέψεων: χρέωση μία φορά ανά N επισκέψεις, όσο χρόνο κι αν πάρουν ----
+function pkgList(p){
+  const N = +p.pkg_visits || 8, key = p.patient_key, now = nowStr();
+  const vis = bookings.filter(b => b.status !== 'cancelled' && b.cat === p.cat && ptKey(b.name, b.phone) === key && b.date >= p.start_date && (!p.end_date || b.date <= p.end_date)).sort(chron);
+  const out = [];
+  vis.forEach((b, i) => { const k = Math.floor(i / N); (out[k] ||= { p, no: k + 1, n: N, visits: [] }).visits.push(b); });
+  return out.map(pk => {
+    const rec = ppay[key + '|' + p.cat + '|' + pk.no] || null;
+    pk.rec = rec; pk.due = rec && rec.amount_due != null ? +rec.amount_due : (+p.price || 0); pk.got = rec ? (+rec.amount || 0) : 0; pk.left = Math.max(0, pk.due - pk.got);
+    pk.first = pk.visits[0].date; pk.last = pk.visits[pk.visits.length - 1].date; pk.month = pk.first.slice(0, 7);
+    pk.sched = pk.visits.filter(b => (b.date + ' ' + b.time) > now).length;
+    return pk;
+  });
+}
+const allPkgs = () => plans.filter(isPkgPlan).flatMap(pkgList);
+async function savePkg(p, no, patch){
+  const k = p.patient_key + '|' + p.cat + '|' + no, cur = ppay[k] || {}, pk = pkgList(p).find(x => x.no === no);
+  const next = { patient_key: p.patient_key, cat: p.cat, pkg_no: no, amount_due: pk ? pk.due : (+p.price || 0), amount: pk ? pk.got : 0, paid_at: cur.paid_at || null, method: cur.method || null, receipt: !!cur.receipt, ...patch, updated_at: new Date().toISOString() };
+  ppay[k] = next;
+  const { error } = await supa.from('package_payments').upsert(next, { onConflict: 'patient_key,cat,pkg_no' });
+  if (error) { console.error(error); alert('Δεν αποθηκεύτηκε. Έχεις τρέξει το admin-packages.sql;'); }
+}
+async function freezePkgs(p){ for (const pk of pkgList(p)) if (!ppay[p.patient_key + '|' + p.cat + '|' + pk.no]) await savePkg(p, pk.no, {}); }
 const mKey = (y, m) => y + '-' + pad(m + 1);
 function planActive(p, y, m){ const s = parseYmd(p.start_date); if (s > new Date(y, m + 1, 0)) return false; if (p.end_date && parseYmd(p.end_date) < new Date(y, m, 1)) return false; return true; }
 function termIdx(p, y, m){  // index of this month inside a prepaid package, else null
@@ -1776,7 +1995,8 @@ function monthlyHtml(mrows, y, m){
     <select id="mpf-cat"><option value="gym">Gym</option><option value="physio">Physio</option></select>
     <select id="mpf-prog">${programs.map(p => `<option value="${p.id}">${escapeHtml(p.label)}</option>`).join('')}<option value="other">Άλλο…</option></select>
     <span id="mpf-custom" style="display:none;gap:8px;align-items:center">
-      <select id="mpf-mode"><option value="monthly">Μηνιαίο</option><option value="visit">Ανά επίσκεψη</option></select>
+      <select id="mpf-mode"><option value="monthly">Μηνιαίο</option><option value="package">Πακέτο επισκέψεων</option><option value="visit">Ανά επίσκεψη</option></select>
+      <input type="number" id="mpf-visits" min="1" step="1" value="8" title="Πόσες επισκέψεις έχει το πακέτο" style="display:none;width:90px">
       <input type="number" id="mpf-price" min="0" step="0.5" placeholder="€">
       <select id="mpf-pw"><option value="">χωρίς όριο/εβδ.</option><option value="1">1 / εβδ.</option><option value="2">2 / εβδ.</option><option value="3">3 / εβδ.</option><option value="4">4 / εβδ.</option><option value="5">5 / εβδ.</option></select></span>
     <select id="mpf-term">${termOptions()}</select>
@@ -1804,7 +2024,32 @@ function monthlyHtml(mrows, y, m){
       <td><input type="checkbox" data-g="receipt"${rec.receipt ? ' checked' : ''}></td>
       <td class="fin-act"><button data-act="price" title="Νέα τιμή από τον επόμενο μήνα">Τιμή</button><button data-act="end" title="Τέλος μηνιαίας συνδρομής">Λήξη</button></td></tr>`;
   });
-  return h + '</tbody></table><div class="fin-sub">Ανά επίσκεψη (όσοι δεν είναι μηνιαίοι)</div>';
+  return h + '</tbody></table>';
+}
+function packagesHtml(pkgs, y, m){
+  if (!plans.some(isPkgPlan) && !pkgErr) return '';
+  if (pkgErr) return '<div class="fin-err" style="margin-bottom:12px">Τα πακέτα επισκέψεων θέλουν το αρχείο <b>admin-packages.sql</b> (SQL Editor στο Supabase). Μετά ξαναφόρτωσε τη σελίδα.</div>';
+  const today = ymd(new Date()), mk = mKey(y, m);
+  const pend = allPkgs().filter(x => x.month < mk && x.left > 0);
+  let h = '';
+  if (pend.length) h += `<div class="fin-pend"><b>Εκκρεμή πακέτα προηγούμενων μηνών</b> ` + pend.slice(0, 14).map(x => `<button data-jump="${+x.month.slice(0, 4)}-${+x.month.slice(5, 7) - 1}">${escapeHtml(x.p.name)} · πακέτο ${x.no} · ${money(x.left)}</button>`).join('') + '</div>';
+  h += '<div class="fin-sub">Πακέτα επισκέψεων · χρέωση μία φορά ανά πακέτο, όσο χρόνο κι αν πάρει</div>';
+  if (!pkgs.length) return h + '<div class="fin-empty" style="padding:14px">Κανένα πακέτο δεν ξεκίνησε αυτόν τον μήνα.</div>';
+  const dm = d => { const t = parseYmd(d); return t.getDate() + '/' + (t.getMonth() + 1); }, now = nowStr();
+  h += '<table class="fin-table fin-pk"><thead><tr><th>Ονοματεπώνυμο</th><th>Τμήμα</th><th>Επισκέψεις</th><th>Περίοδος</th><th>Χρέωση πακέτου</th><th>Εισπράχθηκε</th><th>Ημ/νία</th><th>Τρόπος</th><th>Απόδειξη</th></tr></thead><tbody>';
+  pkgs.sort((a, b) => a.first.localeCompare(b.first) || nrm(a.p.name).localeCompare(nrm(b.p.name))).forEach(x => {
+    const rec = x.rec || {}, full = x.visits.length >= x.n, late = x.left > 0 && (full || x.last < today);
+    h += `<tr class="${x.left === 0 && x.due > 0 ? 'paid' : late ? 'late' : ''}" data-pk="${x.p.id}|${x.no}">
+      <td><b>${escapeHtml(x.p.name)}</b><div class="fin-note">Πακέτο ${x.no}</div></td><td>${x.p.cat === 'gym' ? 'Gym' : 'Physio'}</td>
+      <td><b>${x.visits.length} / ${x.n}</b>${x.sched ? `<div class="fin-note">${x.sched} προγραμματισμένες</div>` : ''}<span class="dots">${x.visits.map(b => `<i class="${(b.date + ' ' + b.time) <= now || b.status === 'completed' ? 'd' : ''}"></i>`).join('')}${'<i></i>'.repeat(Math.max(0, x.n - x.visits.length))}</span></td>
+      <td>${dm(x.first)} – ${dm(x.last)}</td>
+      <td><input type="number" min="0" step="0.5" data-k="due" value="${x.due}"></td>
+      <td><input type="number" min="0" step="0.5" data-k="amount" value="${x.got || ''}" placeholder="€"></td>
+      <td><input type="date" data-k="paid_at" value="${rec.paid_at ? String(rec.paid_at).slice(0, 10) : ''}"></td>
+      <td><select data-k="method"><option value="">—</option>${Object.entries(METHODS).map(([k, v]) => `<option value="${k}"${rec.method === k ? ' selected' : ''}>${v}</option>`).join('')}</select></td>
+      <td><input type="checkbox" data-k="receipt"${rec.receipt ? ' checked' : ''}></td></tr>`;
+  });
+  return h + '</tbody></table>';
 }
 function renderFinance(){
   const y = anchor.getFullYear(), m = anchor.getMonth();
@@ -1815,16 +2060,18 @@ function renderFinance(){
   let rows = bookings.filter(b => b.date.startsWith(prefix) && b.status !== 'cancelled').sort((a,b) => (a.date + a.time).localeCompare(b.date + b.time));
   const vprice = bk => { const vp = bk && plans.find(p => isVisitPlan(p) && p.cat === bk.cat && p.patient_key === ptKey(bk.name, bk.phone)); return vp ? +vp.price : 0; };
   const pay = id => payments[id] || { amount: vprice(bookings.find(x => x.id === id)), paid:false, method:null, receipt:false };
-  rows = rows.filter(b => !monthlyPlans().some(p => p.cat === b.cat && p.patient_key === ptKey(b.name, b.phone) && planActive(p, y, m)));
+  rows = rows.filter(b => !monthlyPlans().some(p => p.cat === b.cat && p.patient_key === ptKey(b.name, b.phone) && planActive(p, y, m)) && !pkgPlanFor(b));
+  const pkgs = allPkgs().filter(x => x.month === prefix);
   const mrows = monthlyPlans().filter(p => planActive(p, y, m)).sort((x, z) => nrm(x.name).localeCompare(nrm(z.name))).map(p => mrow(p, y, m));
   const covered = new Set(mrows.map(r => r.p.patient_key + '|' + r.p.cat));
   const rows0 = rows;
   let paidSum = 0, unpaidSum = 0, unpaidN = 0; const byCat = { physio:0, gym:0 }, byMethod = { cash:0, card:0, bank:0 };
   let monthlyN = 0;
+  pkgs.forEach(x => { paidSum += x.got; byCat[x.p.cat] += x.got; if (x.rec && x.rec.method) byMethod[x.rec.method] += x.got; if (x.left > 0) { unpaidN++; unpaidSum += x.left; } });
   mrows.forEach(r => { paidSum += r.got; byCat[r.p.cat] += r.got; if (r.rec && r.rec.method) byMethod[r.rec.method] += r.got; if (r.left > 0) { unpaidN++; unpaidSum += r.left; } monthlyN++; });
   rows.forEach(b => { const p = pay(b.id); if (p.paid) { paidSum += +p.amount; byCat[b.cat] += +p.amount; if (p.method) byMethod[p.method] += +p.amount; } else { unpaidN++; unpaidSum += +p.amount; } });
   let html = `<div class="fin-top">
-    <div class="fin-card dark"><div class="k">Εισπράξεις μήνα</div><div class="v">${money(paidSum)}</div><div class="s">${monthlyN} μηνιαίοι · ${rows.length} ραντεβού ανά επίσκεψη</div></div>
+    <div class="fin-card dark"><div class="k">Εισπράξεις μήνα</div><div class="v">${money(paidSum)}</div><div class="s">${monthlyN} μηνιαίοι · ${pkgs.length} πακέτα · ${rows.length} ραντεβού ανά επίσκεψη</div></div>
     <div class="fin-card"><div class="k">Απλήρωτα / υπόλοιπα</div><div class="v">${unpaidN}</div><div class="s">${unpaidSum ? 'Αναμενόμενο: ' + money(unpaidSum) : ' '}</div></div>
     <div class="fin-card"><div class="k">Ανά τμήμα</div><div class="s">Physio: <b>${money(byCat.physio)}</b><br>Gym: <b>${money(byCat.gym)}</b></div></div>
     <div class="fin-card"><div class="k">Ανά τρόπο πληρωμής</div><div class="s">Μετρητά: <b>${money(byMethod.cash)}</b><br>Κάρτα: <b>${money(byMethod.card)}</b><br>Τράπεζα: <b>${money(byMethod.bank)}</b></div></div>
@@ -1834,6 +2081,8 @@ function renderFinance(){
     <label>Gym <input type="text" id="pl-gym" value="${priceList.gym.join(' / ')}" style="width:150px"></label>
     <button id="mp-add">+ Πλάνο πελάτη</button><button id="pin-change">Αλλαγή PIN</button><button id="fin-lock">Κλείδωμα</button></div>`;
   html += monthlyHtml(mrows, y, m);
+  html += packagesHtml(pkgs, y, m);
+  html += '<div class="fin-sub">Ανά επίσκεψη (όσοι δεν είναι μηνιαίοι ή πακέτο)</div>';
   if (!rows.length) html += '<div class="fin-empty">Δεν υπάρχουν ραντεβού ανά επίσκεψη αυτόν τον μήνα.</div>';
   else {
     html += '<table class="fin-table"><thead><tr><th>Ημ/νία</th><th>Ώρα</th><th>Ονοματεπώνυμο</th><th>Τμήμα</th><th>Ποσό</th><th>Τρόπος</th><th>Πληρώθηκε</th><th>Απόδειξη</th><th>Παραπεμπτικό</th></tr></thead><tbody>';
@@ -1862,7 +2111,19 @@ async function savePayment(id, patch){
   if (error) { console.error(error); alert('Δεν αποθηκεύτηκε. Δοκίμασε ξανά.'); }
 }
 document.getElementById('fin-btn').addEventListener('click', openFinance);
-document.getElementById('view').addEventListener('change', e => { if (e.target.id === 'mpf-prog') document.getElementById('mpf-custom').style.display = e.target.value === 'other' ? 'inline-flex' : 'none'; });
+document.getElementById('view').addEventListener('change', async e => {
+  if (!financeOn) return;
+  const t = e.target, tr = t.closest('tr[data-pk]'); if (!tr || !t.dataset.k) return;
+  const [pid, no] = tr.dataset.pk.split('|'), p = plans.find(x => x.id === pid); if (!p) return;
+  const k = t.dataset.k, patch = {};
+  if (k === 'due') patch.amount_due = +t.value || 0;
+  else if (k === 'amount') { patch.amount = +t.value || 0; const cur = ppay[p.patient_key + '|' + p.cat + '|' + no]; if (patch.amount && !(cur && cur.paid_at)) patch.paid_at = ymd(new Date()); }
+  else if (k === 'paid_at') patch.paid_at = t.value || null;
+  else if (k === 'method') patch.method = t.value || null;
+  else if (k === 'receipt') patch.receipt = t.checked;
+  await savePkg(p, +no, patch); renderFinance();
+});
+document.getElementById('view').addEventListener('change', e => { if (e.target.id === 'mpf-prog') document.getElementById('mpf-custom').style.display = e.target.value === 'other' ? 'inline-flex' : 'none'; if (e.target.id === 'mpf-mode') { const pk = e.target.value === 'package'; document.getElementById('mpf-visits').style.display = pk ? '' : 'none'; document.getElementById('mpf-pw').style.display = pk ? 'none' : ''; } });
 document.getElementById('view').addEventListener('change', async e => {
   if (!financeOn) return;
   const t = e.target, tr = t.closest('tr[data-mp]'); if (!tr || !t.dataset.g) return;
@@ -1885,22 +2146,23 @@ document.getElementById('view').addEventListener('click', async e => {
   if (t.id === 'mpf-save') {
     const name = document.getElementById('mpf-name').value.trim(), cat = document.getElementById('mpf-cat').value;
     const pv = document.getElementById('mpf-prog').value, start = document.getElementById('mpf-start').value;
-    let want; if (pv === 'other') want = { mode:document.getElementById('mpf-mode').value, price:+document.getElementById('mpf-price').value, pw:parseInt(document.getElementById('mpf-pw').value, 10) || null };
-    else { const pr = programs.find(p => p.id === pv); want = pr ? { mode:pr.mode, price:pr.price, pw:pr.pw } : null; }
+    let want; if (pv === 'other') want = { mode:document.getElementById('mpf-mode').value, price:+document.getElementById('mpf-price').value, pw:parseInt(document.getElementById('mpf-pw').value, 10) || null, visits:parseInt(document.getElementById('mpf-visits').value, 10) || 8 };
+    else { const pr = programs.find(p => p.id === pv); want = pr ? { mode:pr.mode, price:pr.price, pw:pr.pw, visits:pr.visits || null } : null; }
     if (!name || !want || !(want.price >= 0) || !start) { alert('Συμπλήρωσε όνομα, πρόγραμμα/τιμή και ημερομηνία έναρξης.'); return; }
     const hit = patientList().find(p => p.n2 === nrm(name));
     const key = hit ? (hit.p2 || hit.n2) : nrm(name);
-    const ex = plans.find(p => p.patient_key === key && p.cat === cat), pwv = want.mode === 'monthly' ? want.pw : null;
+    const ex = plans.find(p => p.patient_key === key && p.cat === cat), pwv = want.mode === 'monthly' ? want.pw : null, pkgF = want.mode === 'package' ? { pkg_visits: want.visits || 8 } : {};
     const tm = want.mode === 'monthly' ? (parseInt(document.getElementById('mpf-term').value, 10) || 1) : 1, tdef = TERMS.find(x => x.m === tm) || TERMS[0];
     const termF = tm > 1 ? { term_months:tm, term_total:tdef.total, term_start:start } : { term_months:1, term_total:null, term_start:null };
     if (ex) {
       if (!confirm('Ο πελάτης έχει ήδη πλάνο (' + planText(ex) + '). Να αλλάξει;')) return;
-      if (!isVisitPlan(ex)) { await freezeMonths(ex, y, m); }
-      const { error } = await supa.from('billing_plans').update({ mode:want.mode, price:want.price, per_week:pwv, ...termF, ...(isVisitPlan(ex) && want.mode === 'monthly' ? { start_date:start } : {}) }).eq('id', ex.id);
+      if (isMonthPlan(ex)) { await freezeMonths(ex, y, m); }
+      if (isPkgPlan(ex)) await freezePkgs(ex);
+      const { error } = await supa.from('billing_plans').update({ mode:want.mode, price:want.price, per_week:pwv, ...termF, ...pkgF, ...(want.mode !== 'visit' && (ex.mode || 'monthly') !== want.mode ? { start_date:start } : {}) }).eq('id', ex.id);
       if (error) { console.error(error); alert('Δεν αποθηκεύτηκε.'); return; }
     } else {
-      const { error } = await supa.from('billing_plans').insert({ patient_key:key, name: hit ? hit.name : name, cat, mode:want.mode, price:want.price, per_week:pwv, start_date:start, ...termF });
-      if (error) { console.error(error); alert('Δεν αποθηκεύτηκε.'); return; }
+      const { error } = await supa.from('billing_plans').insert({ patient_key:key, name: hit ? hit.name : name, cat, mode:want.mode, price:want.price, per_week:pwv, start_date:start, ...termF, ...pkgF });
+      if (error) { console.error(error); alert('Δεν αποθηκεύτηκε. Έχεις τρέξει το admin-packages.sql;'); return; }
     }
     await loadPayments(); const s = parseYmd(start); anchor = new Date(s.getFullYear(), s.getMonth(), 1); render(); return;
   }
@@ -1950,6 +2212,88 @@ document.getElementById('view').addEventListener('click', async e => {
 
 checkSession();
 
+// ---------- Πελάτες: πόσες επισκέψεις έχει κάνει ο καθένας ----------
+let clQ = '', clInact = false;
+function clientRows(){
+  const keys = [...new Set(bookings.map(b => ptKey(b.name, b.phone)))], out = [];
+  keys.forEach(k => {
+    if (!clInact && inactiveMap[k] && inactiveMap[k].inactive_since) return;
+    Object.values(ptStats(k)).forEach(o => out.push({ k, ...o }));
+  });
+  const q = nrm(clQ), qd = clQ.replace(/\D/g, '');
+  return out.filter(o => !q || nrm(o.name).includes(q) || (qd && String(o.phone || '').replace(/\D/g, '').includes(qd))).sort((a, b) => (b.last || '').localeCompare(a.last || '') || nrm(a.name).localeCompare(nrm(b.name)));
+}
+function clientsBody(){
+  const rows = clientRows(), dm = d => { if (!d) return '—'; const t = parseYmd(d); return t.getDate() + '/' + (t.getMonth() + 1) + '/' + String(t.getFullYear()).slice(2); };
+  if (!rows.length) return '<tr><td colspan="8" style="text-align:center;color:var(--ink-soft)">Δεν βρέθηκε πελάτης.</td></tr>';
+  return rows.map(o => `<tr data-k="${o.k}"><td><b>${escapeHtml(o.name)}</b>${inactiveMap[o.k] ? '<span class="cl-badge">ανενεργός</span>' : ''}</td><td>${o.cat === 'gym' ? 'Gym' : 'Physio'}</td>
+    <td class="n"><span class="cl-big">${o.done}</span></td><td class="n">${o.planned}</td><td class="n">${o.canc}</td>
+    <td class="n">${o.pk ? `<b>${o.pk.pos} / ${o.pk.n}</b><div class="fin-note">πακέτο ${o.pk.no}</div>` : '—'}</td><td>${dm(o.first)}</td><td>${dm(o.last)}</td></tr>`).join('');
+}
+function renderClients(){
+  document.getElementById('range-label').textContent = 'Πελάτες';
+  document.querySelectorAll('#mode-seg button').forEach(b => b.classList.remove('active'));
+  document.getElementById('view').innerHTML = `<div class="cl-wrap"><div class="cl-tools"><input type="text" id="cl-q" placeholder="Όνομα ή τηλέφωνο…" value="${escapeHtml(clQ)}" autocomplete="off"><label><input type="checkbox" id="cl-inact"${clInact ? ' checked' : ''}> Και ανενεργοί</label><span>Έγιναν = ραντεβού που πέρασαν ή σημειώθηκαν ως ολοκληρωμένα. Οι ακυρωμένες δεν μετράνε. Πάτα μια γραμμή για την καρτέλα.</span></div>
+    <table class="cl-table"><thead><tr><th>Ονοματεπώνυμο</th><th>Τμήμα</th><th class="n">Έγιναν</th><th class="n">Προγραμματισμένες</th><th class="n">Ακυρώσεις</th><th class="n">Πακέτο</th><th>Πρώτη</th><th>Τελευταία</th></tr></thead><tbody id="cl-body">${clientsBody()}</tbody></table></div>`;
+}
+document.getElementById('cl-btn').addEventListener('click', () => { clientsOn = true; financeOn = false; perfOn = false; render(); });
+document.getElementById('view').addEventListener('input', e => { if (!clientsOn || e.target.id !== 'cl-q') return; clQ = e.target.value; document.getElementById('cl-body').innerHTML = clientsBody(); });
+document.getElementById('view').addEventListener('change', e => { if (!clientsOn || e.target.id !== 'cl-inact') return; clInact = e.target.checked; document.getElementById('cl-body').innerHTML = clientsBody(); });
+document.getElementById('view').addEventListener('click', e => { if (!clientsOn) return; const tr = e.target.closest('tr[data-k]'); if (tr) openCard(tr.dataset.k); });
+
+// ---------- Καρτέλα πελάτη ----------
+let cardKey = null;
+function ptMoney(key, cat){
+  const rows = [], now = new Date(), cy = now.getFullYear(), cm = now.getMonth(), today = ymd(now);
+  plans.filter(p => p.patient_key === key && p.cat === cat).forEach(p => {
+    if (isMonthPlan(p)) {
+      const s = parseYmd(p.start_date);
+      for (let y = s.getFullYear(), m = s.getMonth(); y < cy || (y === cy && m <= cm); m++) {
+        if (m > 11) { m = 0; y++; if (y > cy || (y === cy && m > cm)) break; }
+        if (!planActive(p, y, m)) continue;
+        const r = mrow(p, y, m); if (r.due > 0 || r.got > 0) rows.push({ when: MONTHS_SHORT[m] + ' ' + y, sort: mKey(y, m), type: 'Μηνιαίο πλάνο', due: r.due, got: r.got, paid: r.rec && r.rec.paid_at });
+      }
+    } else if (isPkgPlan(p)) {
+      pkgList(p).forEach(x => rows.push({ when: 'Πακέτο ' + x.no + ' · ' + x.visits.length + '/' + x.n + ' επισκέψεις', sort: x.first, type: 'Πακέτο', due: x.due, got: x.got, paid: x.rec && x.rec.paid_at }));
+    }
+  });
+  bookings.filter(b => b.cat === cat && b.status !== 'cancelled' && ptKey(b.name, b.phone) === key).forEach(b => {
+    const y = +b.date.slice(0, 4), m = +b.date.slice(5, 7) - 1;
+    if (monthlyPlans().some(p => p.cat === cat && p.patient_key === key && planActive(p, y, m)) || pkgPlanFor(b)) return;
+    const pr = payments[b.id], vp = plans.find(p => isVisitPlan(p) && p.cat === cat && p.patient_key === key);
+    const amt = pr && +pr.amount ? +pr.amount : (vp ? +vp.price : 0);
+    if (!pr && !amt) return;
+    if (!(pr && pr.paid) && b.date > today) return;
+    rows.push({ when: b.date.split('-').reverse().join('/') + ' ' + b.time, sort: b.date, type: pr && pr.referral ? 'Επίσκεψη (παραπεμπτικό)' : 'Επίσκεψη', due: amt, got: pr && pr.paid ? amt : 0, paid: pr && pr.paid_at });
+  });
+  return rows.sort((a, b) => String(a.sort).localeCompare(String(b.sort)));
+}
+function cardHtml(){
+  const key = cardKey, st = ptStats(key), cats = Object.values(st);
+  if (!cats.length) return '<p>Δεν βρέθηκε πελάτης.</p><button class="btn" data-x="close">Κλείσιμο</button>';
+  const dmy = d => d ? d.split('-').reverse().join('/') : '—', nm = cats[0].name, ph = cats[0].phone;
+  let h = `<div class="kc-head"><div><h2>${escapeHtml(nm)}</h2><small>${escapeHtml(ph || '')}${inactiveMap[key] ? ' · ανενεργός' : ''}</small></div><button class="btn" data-x="close">Κλείσιμο</button></div>`;
+  if (!finUnlocked) h += '<div class="kc-lock">Τα χρήματα είναι κλειδωμένα με το PIN. <button class="btn" data-x="unlock">Ξεκλείδωμα</button></div>';
+  cats.forEach(o => {
+    const list = bookings.filter(b => b.cat === o.cat && ptKey(b.name, b.phone) === key).sort(chron).reverse();
+    h += `<div class="kc-sec">${o.cat === 'gym' ? 'Gym' : 'Physio'}</div><div class="kc-stats"><div><b>${o.done}</b><span>Ήρθε</span></div><div><b>${o.planned}</b><span>Προγραμματισμένες</span></div><div class="${o.canc ? 'bad' : ''}"><b>${o.canc}</b><span>Ακυρώσεις</span></div>${o.pk ? `<div><b>${o.pk.pos} / ${o.pk.n}</b><span>Πακέτο ${o.pk.no}</span></div>` : ''}</div>`;
+    if (finUnlocked) {
+      const rows = ptMoney(key, o.cat), due = rows.reduce((a, r) => a + r.due, 0), got = rows.reduce((a, r) => a + r.got, 0);
+      h += '<div class="kc-sec">Χρήματα</div>' + (rows.length ? `<table class="kc-tbl"><thead><tr><th>Τι</th><th>Περίοδος</th><th>Πληρώθηκε στις</th><th class="r">Χρέωση</th><th class="r">Πληρώθηκε</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r.type}</td><td>${escapeHtml(r.when)}</td><td>${r.paid ? dmy(String(r.paid).slice(0, 10)) : '—'}</td><td class="r">${money(r.due)}</td><td class="r">${money(r.got)}</td></tr>`).join('')}<tr class="tot"><td colspan="3">Σύνολο · υπόλοιπο ${money(Math.max(0, due - got))}</td><td class="r">${money(due)}</td><td class="r">${money(got)}</td></tr></tbody></table>` : '<small>Δεν υπάρχουν χρεώσεις ακόμα. Ορίζονται στο πλάνο χρέωσης.</small>');
+    }
+    h += `<div class="kc-sec">Ραντεβού</div><table class="kc-tbl"><thead><tr><th>Νο</th><th>Ημερομηνία</th><th>Ώρα</th><th>Κατάσταση</th><th>Σημείωση</th></tr></thead><tbody>${list.map(b => `<tr data-id="${b.id}" class="${b.status === 'cancelled' ? 'c' : ''}"><td>${b.vno || '—'}</td><td>${dmy(b.date)}</td><td>${b.time}</td><td>${STATUS_LABEL[b.status]}${b.pkgNo ? ' · π' + b.pkgNo : ''}</td><td>${escapeHtml(b.reason || '')}</td></tr>`).join('')}</tbody></table>`;
+  });
+  return h;
+}
+function openCard(key){ cardKey = key; renderCard(); document.getElementById('card-back').style.display = 'flex'; }
+function renderCard(){ document.getElementById('card-body').innerHTML = cardHtml(); }
+document.getElementById('card-back').addEventListener('click', async e => {
+  const t = e.target;
+  if (t.id === 'card-back' || (t.dataset && t.dataset.x === 'close')) { document.getElementById('card-back').style.display = 'none'; return; }
+  if (t.dataset && t.dataset.x === 'unlock') { if (await askPin()) { finUnlocked = true; await loadPayments(); renderCard(); } return; }
+  const tr = t.closest('tr[data-id]'); if (tr) { const b = bookings.find(x => x.id === tr.dataset.id); if (b) { document.getElementById('card-back').style.display = 'none'; openModal(b); } }
+});
+
 // ---------- Απόδοση (capacity, όγκος, έσοδα) ----------
 let perfOn = false, perfSat = false, perfVpw = 2, perfPeriod = 'week';
 try { perfSat = localStorage.getItem('sr_perf_sat2') === '1'; perfVpw = +localStorage.getItem('sr_perf_vpw') || 2; } catch(e){}
@@ -1998,8 +2342,9 @@ function pIncome(y, m){
   const vprice = bk => { const vp = bk && plans.find(p => isVisitPlan(p) && p.cat === bk.cat && p.patient_key === ptKey(bk.name, bk.phone)); return vp ? +vp.price : 0; };
   const pay = id => payments[id] || { amount: vprice(bookings.find(x => x.id === id)), paid:false };
   const mp = monthlyPlans().filter(p => planActive(p, y, m));
-  const rows = bookings.filter(b => b.date.startsWith(pre) && pAct(b) && !mp.some(p => p.cat === b.cat && p.patient_key === ptKey(b.name, b.phone)));
+  const rows = bookings.filter(b => b.date.startsWith(pre) && pAct(b) && !mp.some(p => p.cat === b.cat && p.patient_key === ptKey(b.name, b.phone)) && !pkgPlanFor(b));
   let paid = 0, unpaid = 0; const byCat = { physio:0, gym:0 };
+  allPkgs().filter(x => x.month === pre).forEach(x => { paid += x.got; byCat[x.p.cat] += x.got; unpaid += x.left; });
   mp.map(p => mrow(p, y, m)).forEach(r => { paid += r.got; byCat[r.p.cat] += r.got; unpaid += r.left; });
   rows.forEach(b => { const p = pay(b.id); if (p.paid) { paid += +p.amount; byCat[b.cat] += +p.amount; } else unpaid += +p.amount; });
   return { paid, unpaid, expected: paid + unpaid, byCat };
@@ -2106,7 +2451,7 @@ function renderPerf(){
   document.getElementById('view').innerHTML = h;
 }
 async function openPerf(){
-  perfOn = true; financeOn = false; mode = perfPeriod; anchor = perfPeriod === 'month' ? new Date(anchor.getFullYear(), anchor.getMonth(), 1) : (() => { const t = new Date(); t.setHours(0,0,0,0); return t; })();
+  perfOn = true; financeOn = false; clientsOn = false; mode = perfPeriod; anchor = perfPeriod === 'month' ? new Date(anchor.getFullYear(), anchor.getMonth(), 1) : (() => { const t = new Date(); t.setHours(0,0,0,0); return t; })();
   if (finUnlocked) await loadPayments();
   render();
 }
