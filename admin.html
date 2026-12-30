@@ -912,6 +912,11 @@
   #vb-btn{ color:#6B4FA3; border-color:#D6CBEA; } #vb-btn:hover{ background:#F4F0FA; }
   .nchk{ display:flex !important; align-items:center; gap:6px; margin:0 0 0 auto !important; font-size:12.5px !important; text-transform:none !important; letter-spacing:0 !important; cursor:pointer; }
   #appt-form.rep-open #f-sms-l{ display:none !important; }
+
+  .sn-tools{ display:flex; gap:14px; margin-top:4px; font-size:12px; } .sn-tools a{ color:#9A6A2F; text-decoration:underline; cursor:pointer; }
+
+  .fin-grp .gtog{ border:0; background:none; font-size:15px; cursor:pointer; padding:2px 6px; } .fin-grp tr.det > td{ background:#FBFAF7; padding:8px 12px; } .fin-in{ margin:0; font-size:12.5px; }
+  .fin-grp .gpay{ border:1px solid var(--line); background:#fff; border-radius:999px; padding:5px 12px; cursor:pointer; font-family:inherit; font-size:12px; font-weight:600; }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 </head>
@@ -1011,9 +1016,9 @@
         </select>
       </div>
       <div class="field" id="notify-field"><label>Ενημέρωση πελάτη</label>
-        <div class="notify-row"><button type="button" class="nbtn" id="wa-btn">WhatsApp</button><button type="button" class="nbtn" id="vb-btn">Viber</button><label class="nchk" id="f-sms-l"><input type="checkbox" id="f-sms" checked> Στείλε και SMS στην αποθήκευση</label></div>
+        <div class="notify-row"><button type="button" class="nbtn" id="wa-btn">WhatsApp</button><label class="nchk" id="f-sms-l"><input type="checkbox" id="f-sms" checked> Στείλε και SMS στην αποθήκευση</label></div>
       </div>
-      <div class="field"><label>Συνεδρία Νο <span style="text-transform:none;letter-spacing:0;opacity:.7">· αυτόματη · οι ακυρώσεις δεν μετράνε</span></label><input type="number" id="f-sn" min="1" step="1" placeholder="—" style="max-width:120px"></div>
+      <div class="field"><label>Συνεδρία Νο <span style="text-transform:none;letter-spacing:0;opacity:.7">· αυτόματη · οι ακυρώσεις δεν μετράνε</span></label><input type="number" id="f-sn" min="1" step="1" placeholder="—" style="max-width:120px"><div class="sn-tools"><a href="#" id="sn-one">Ξεκίνα νέα σειρά από το 1</a><a href="#" id="sn-auto" style="display:none">Αυτόματη αρίθμηση</a></div></div>
       <div id="pt-sum" class="pt-sum"></div>
       <div class="field" id="rep-field">
         <button type="button" id="rep-toggle" class="linkbtn">＋ Πολλαπλά ραντεβού (επανάληψη)</button>
@@ -1026,7 +1031,7 @@
           <div id="rep-list" class="rep-list"></div>
         </div>
       </div>
-      <div class="field" id="plan-field"><label id="plan-toggle">Πλάνο χρέωσης <span style="text-transform:none;letter-spacing:0;opacity:.7">· τι έχετε συμφωνήσει</span></label>
+      <div class="field" id="plan-field"><label id="plan-toggle">Κατηγορία πελάτη <span style="text-transform:none;letter-spacing:0;opacity:.7">· τι έχετε συμφωνήσει</span></label>
         <div id="plan-lock"><button type="button" id="plan-unlock" class="linkbtn">🔒 Ξεκλείδωμα για να δεις / ορίσεις</button></div>
         <div id="plan-body" style="display:none">
           <div id="plan-cur" class="plan-cur"></div>
@@ -1034,7 +1039,7 @@
           <div id="plan-custom" style="display:none">
             <select id="fp-mode"><option value="monthly">Μηνιαίο</option><option value="package">Πακέτο επισκέψεων</option><option value="visit">Ανά επίσκεψη</option></select>
             <input type="number" id="fp-visits" min="1" step="1" value="8" title="Πόσες επισκέψεις έχει το πακέτο" style="display:none;width:90px">
-            <input type="number" id="fp-price" min="0" step="0.5" placeholder="€">
+            <input type="number" id="fp-price" placeholder="Τιμή €" min="0" step="0.5" placeholder="€">
             <select id="fp-pw"><option value="">χωρίς όριο/εβδ.</option><option value="1">1 / εβδ.</option><option value="2">2 / εβδ.</option><option value="3">3 / εβδ.</option><option value="4">4 / εβδ.</option><option value="5">5 / εβδ.</option></select>
           </div>
           <select id="f-term" style="display:none;margin-top:8px"></select>
@@ -1235,18 +1240,28 @@ const nowStr = () => { const t = new Date(); return ymd(t) + ' ' + pad(t.getHour
 const isPkgPlan = p => !!p && p.mode === 'package';
 const pkgPlanFor = b => plans.find(p => isPkgPlan(p) && p.cat === b.cat && p.patient_key === ptKey(b.name, b.phone) && b.date >= p.start_date && (!p.end_date || b.date <= p.end_date)) || null;
 function groupOf(name, phone, cat){ const k = ptKey(name, phone); return bookings.filter(b => b.cat === cat && ptKey(b.name, b.phone) === k).sort(chron); }
-function baseOf(g){ return g.length ? (g[0].sessionNo || 1) : 1; }
+// Αρίθμηση: το πρώτο ραντεβού έχει την αρχή (π.χ. 1). Αν κάποιο ραντεβού έχει χειροκίνητο αριθμό (αποθηκεύεται αρνητικός),
+// η αρίθμηση συνεχίζει από εκεί. Τα προηγούμενα ραντεβού δεν αλλάζουν. Οι ακυρωμένες δεν παίρνουν αριθμό.
+function numGroup(g){
+  const out = new Map(); let n = 0, pend = null;
+  g.forEach((b, i) => {
+    const raw = b.sessionNo;
+    if (i === 0) pend = Math.abs(raw || 0) || 1; else if (raw && raw < 0) pend = -raw;
+    if (b.status !== 'cancelled') { if (pend != null) { n = pend; pend = null; } else n++; out.set(b.id, n); }
+  });
+  return out;
+}
 function projNo(name, phone, cat, date, time, exId){
-  const g = groupOf(name, phone, cat).filter(b => b.id !== exId), dt = date + ' ' + time;
-  return baseOf(g) + g.filter(b => b.status !== 'cancelled' && (b.date + ' ' + b.time) < dt).length;
+  const g = groupOf(name, phone, cat).filter(b => b.id !== exId);
+  const v = { id: '__new', date, time, status: 'new', sessionNo: (g.length && (date + ' ' + time) < (g[0].date + ' ' + g[0].time)) ? Math.abs(g[0].sessionNo || 0) || null : null };
+  return numGroup([...g, v].sort(chron)).get('__new');
 }
 function computeVisits(){
   const groups = {};
   bookings.forEach(b => { b.vno = null; b.pkgNo = null; b.pkgPos = null; b.pkgN = null; (groups[ptKey(b.name, b.phone) + '|' + b.cat] ||= []).push(b); });
   Object.values(groups).forEach(g => {
     g.sort(chron);
-    let n = baseOf(g) - 1;
-    g.forEach(b => { if (b.status !== 'cancelled') { n++; b.vno = n; } });
+    const nums = numGroup(g); g.forEach(b => { if (nums.has(b.id)) b.vno = nums.get(b.id); });
     const pl = plans.find(p => isPkgPlan(p) && p.cat === g[0].cat && p.patient_key === ptKey(g[0].name, g[0].phone));
     if (pl) {
       const N = +pl.pkg_visits || 8; let i = 0;
@@ -1418,7 +1433,7 @@ function openModal(b, date, time, cat){
   document.getElementById('f-name').value = b ? b.name : '';
   document.getElementById('f-phone').value = b ? b.phone : '';
   document.getElementById('f-reason').value = b ? b.reason : '';
-  { const sn = document.getElementById('f-sn'); sn.dataset.touched = ''; sn.value = b ? (b.vno || '') : ''; }
+  { const sn = document.getElementById('f-sn'); sn.dataset.touched = ''; sn.value = b ? (b.vno || '') : ''; document.getElementById('sn-auto').style.display = b && b.sessionNo < 0 ? '' : 'none'; }
   document.getElementById('f-dur').value = String(b ? (b.duration || 60) : 60);
   document.getElementById('f-status').value = b ? b.status : 'new';
   document.getElementById('plan-field').classList.remove('open'); syncSeg();
@@ -1477,7 +1492,8 @@ function notifyText(){
 }
 function chatNumber(){
   let n = document.getElementById('f-phone').value.replace(/\D/g, '').replace(/^00/, '');
-  if (/^69\d{8}$/.test(n)) n = '30' + n;
+  n = n.replace(/^0+(?=30)/, '');
+  if (/^(69\d{8}|2\d{9})$/.test(n)) n = '30' + n;
   return n;
 }
 function notifyGo(kind){
@@ -1486,12 +1502,8 @@ function notifyGo(kind){
   if (!document.getElementById('f-date').value || !document.getElementById('f-time').value) { toast('Βάλε πρώτα ημερομηνία και ώρα.'); return; }
   const text = notifyText();
   if (kind === 'wa') { window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(text), '_blank'); return; }
-  // Το Viber δεν δέχεται έτοιμο κείμενο: το αντιγράφουμε για επικόλληση.
-  try { navigator.clipboard.writeText(text).then(() => toast('Το μήνυμα αντιγράφηκε. Επικόλλησέ το στο Viber.'), () => toast('Άνοιξε το Viber. Γράψε το μήνυμα χειροκίνητα.')); } catch(e){ toast('Άνοιξε το Viber. Γράψε το μήνυμα χειροκίνητα.'); }
-  window.location.href = 'viber://chat?number=%2B' + n;
 }
 document.getElementById('wa-btn').addEventListener('click', () => notifyGo('wa'));
-document.getElementById('vb-btn').addEventListener('click', () => notifyGo('vb'));
 document.getElementById('f-sms').addEventListener('change', e => { try { localStorage.setItem('sr_sms', e.target.checked ? '1' : '0'); } catch(_){} });
 function closeModal(){ modal.style.display = 'none'; editing = null; }
 function setMsg(t){ const el = document.getElementById('modal-msg'); el.textContent = t; el.className = t ? 'err' : ''; }
@@ -1591,6 +1603,15 @@ let programs = [
   { id:'m3', label:'Gym · μηνιαίο · 3 / εβδομάδα · 100 €', mode:'monthly', price:100, pw:3 }
 ];
 try { const pr = JSON.parse(localStorage.getItem('sr_programs') || 'null'); if (Array.isArray(pr) && pr.length) programs = pr; } catch(e){}
+// Οι 4 κατηγορίες πελατών. Η τιμή και ο αριθμός επισκέψεων αλλάζουν ελεύθερα.
+const CATS = [
+  { id:'c_gpkg',  cat:'gym',    label:'Gym · Μηνιαίο πακέτο (σταθερό ποσό, π.χ. 8 επισκέψεις)', mode:'package', price:100, visits:8, modes:['package'] },
+  { id:'c_gfree', cat:'gym',    label:'Gym · Ελεύθερο (τιμή ανά επίσκεψη ή ανά μήνα)',          mode:'visit',   price:15,  visits:8, modes:['visit','monthly','package'] },
+  { id:'c_pfree', cat:'physio', label:'Φυσιοθεραπεία · Ελεύθερο (τιμή ανά επίσκεψη ή πακέτο)',  mode:'visit',   price:30,  visits:10, modes:['visit','package'] },
+  { id:'c_pref',  cat:'physio', label:'Φυσιοθεραπεία · Παραπεμπτικό (20 € ανά επίσκεψη)',        mode:'visit',   price:20,  visits:8, modes:['visit'] }
+];
+const isCustomProg = v => v === 'other' || /^c_/.test(v || '');
+const catLabel = p => !p ? '' : isPkgPlan(p) ? 'Πακέτο ' + (p.pkg_visits || 8) + ' επισκέψεων' : p.mode === 'visit' ? (p.cat === 'physio' && +p.price === 20 ? 'Παραπεμπτικό · 20 € / επίσκεψη' : 'Ελεύθερο · ' + money(p.price) + ' / επίσκεψη') : 'Μηνιαίο · ' + money(p.price);
 const isVisitPlan = p => p && p.mode === 'visit';
 const isMonthPlan = p => !!p && p.mode !== 'visit' && p.mode !== 'package';
 const planOf = (name, phone, cat) => plans.find(p => p.patient_key === ptKey(name, phone) && p.cat === cat) || null;
@@ -1601,20 +1622,25 @@ async function refreshPlanUI(){
   lock.style.display = 'none'; body.style.display = '';
   const name = document.getElementById('f-name').value.trim(), phone = document.getElementById('f-phone').value.trim(), cat = document.getElementById('f-cat').value;
   const cur = (name || phone) ? planOf(name, phone, cat) : null;
-  { const pk = cur && isPkgPlan(cur) ? pkgList(cur).slice(-1)[0] : null; document.getElementById('plan-cur').textContent = billErr ? 'Χρειάζεται το admin-billing.sql στο Supabase.' : planText(cur) + (pk ? ' · τρέχον πακέτο ' + pk.no + ': ' + pk.visits.length + ' / ' + pk.n : ''); }
+  { const pk = cur && isPkgPlan(cur) ? pkgList(cur).slice(-1)[0] : null; document.getElementById('plan-cur').textContent = billErr ? 'Χρειάζεται το admin-billing.sql στο Supabase.' : (cur ? catLabel(cur) + ' · ' + planText(cur) : planText(cur)) + (pk ? ' · τρέχον πακέτο ' + pk.no + ': ' + pk.visits.length + ' / ' + pk.n : ''); }
   const sel = document.getElementById('f-prog'), keep = sel.value;
-  sel.innerHTML = '<option value="">' + (cur ? '— χωρίς αλλαγή —' : '— χωρίς πλάνο —') + '</option>' + programs.map(p => `<option value="${p.id}">${escapeHtml(p.label)}</option>`).join('') + '<option value="other">Άλλο…</option>';
+  sel.innerHTML = '<option value="">' + (cur ? '— χωρίς αλλαγή —' : '— χωρίς πλάνο —') + '</option>' + CATS.filter(c => c.cat === cat).map(c => `<option value="${c.id}">${escapeHtml(c.label)}</option>`).join('');
   sel.value = [...sel.options].some(o => o.value === keep) ? keep : '';
   syncPlanForm();
 }
 function syncPlanForm(){
-  const v = document.getElementById('f-prog').value;
-  document.getElementById('plan-custom').style.display = v === 'other' ? 'flex' : 'none';
+  const v = document.getElementById('f-prog').value, cd = CATS.find(c => c.id === v), custom = isCustomProg(v);
+  const fm = document.getElementById('fp-mode');
+  if (cd && fm.dataset.last !== v) { fm.dataset.last = v; fm.value = cd.mode; document.getElementById('fp-price').value = cd.price; document.getElementById('fp-visits').value = cd.visits; document.getElementById('fp-pw').value = ''; }
+  if (!cd) fm.dataset.last = '';
+  [...fm.options].forEach(o => { o.hidden = !!cd && !cd.modes.includes(o.value); });
+  document.getElementById('plan-custom').style.display = custom ? 'flex' : 'none';
+  fm.style.display = cd && cd.modes.length < 2 ? 'none' : '';
   const st = document.getElementById('fp-start'), l = document.getElementById('plan-start-l');
-  const pm = v === 'other' ? document.getElementById('fp-mode').value : (programs.find(p => p.id === v) || {}).mode;
+  const pm = custom ? fm.value : (programs.find(p => p.id === v) || {}).mode;
   const monthly = v && pm === 'monthly', counting = v && (pm === 'monthly' || pm === 'package');
-  document.getElementById('fp-visits').style.display = v === 'other' && pm === 'package' ? '' : 'none';
-  document.getElementById('fp-pw').style.display = v === 'other' && pm === 'package' ? 'none' : '';
+  document.getElementById('fp-visits').style.display = custom && pm === 'package' ? '' : 'none';
+  document.getElementById('fp-pw').style.display = custom && pm === 'monthly' ? '' : 'none';
   l.style.display = counting ? '' : 'none';
   const ts = document.getElementById('f-term'); if (!ts.options.length) ts.innerHTML = termOptions(); ts.style.display = monthly ? '' : 'none'; if (!monthly) ts.value = '1';
   if (counting && !st.value) st.value = document.getElementById('f-date').value || ymd(new Date());
@@ -1623,7 +1649,7 @@ async function applyPlan(name, phone, cat, date){
   if (!finUnlocked) return;
   const v = document.getElementById('f-prog').value; if (!v) return;
   let want;
-  if (v === 'other') want = { mode:document.getElementById('fp-mode').value, price:+document.getElementById('fp-price').value || 0, pw:parseInt(document.getElementById('fp-pw').value, 10) || null, visits:parseInt(document.getElementById('fp-visits').value, 10) || 8 };
+  if (isCustomProg(v)) want = { mode:document.getElementById('fp-mode').value, price:+document.getElementById('fp-price').value || 0, pw:parseInt(document.getElementById('fp-pw').value, 10) || null, visits:parseInt(document.getElementById('fp-visits').value, 10) || 8 };
   else { const pr = programs.find(p => p.id === v); if (!pr) return; want = { mode:pr.mode, price:pr.price, pw:pr.pw, visits:pr.visits || null }; }
   const start = document.getElementById('fp-start').value || date;
   const ex = planOf(name, phone, cat), pwv = want.mode === 'monthly' ? want.pw : null;
@@ -1647,6 +1673,7 @@ async function applyPlan(name, phone, cat, date){
 document.getElementById('plan-unlock').addEventListener('click', async () => { if (!finUnlocked) { if (!await askPin()) return; finUnlocked = true; await loadPayments(); } refreshPlanUI(); });
 document.getElementById('f-prog').addEventListener('change', syncPlanForm);
 document.getElementById('fp-mode').addEventListener('change', syncPlanForm);
+document.getElementById('fp-mode').addEventListener('change', syncPlanForm);
 ['f-name','f-phone','f-cat'].forEach(id => document.getElementById(id).addEventListener('change', refreshPlanUI));
 function suggestSn(){
   if (editing) return;
@@ -1657,15 +1684,13 @@ function suggestSn(){
   sn.value = projNo(name, phone, cat, date, time, null);
   if (typeof REP !== 'undefined' && REP.on) repRender();
 }
-// Αν άλλαξες χειροκίνητα τον αριθμό, η αρχή της αρίθμησης του πελάτη προσαρμόζεται ώστε αυτό το ραντεβού να πάρει τον αριθμό που έγραψες.
-async function applyBaseline(entered, name, phone, cat, date, time, exId){
-  const g = groupOf(name, phone, cat).filter(b => b.id !== exId); if (!g.length) return;
-  const before = g.filter(b => b.status !== 'cancelled' && (b.date + ' ' + b.time) < date + ' ' + time).length;
-  const want = entered - before;
-  if ((date + ' ' + time) < (g[0].date + ' ' + g[0].time)) return;   // αυτό το ραντεβού γίνεται το πρώτο: η τιμή αποθηκεύεται πάνω του
-  if (want >= 1 && want !== (g[0].sessionNo || 1)) await writeBooking('update', { session_no: want }, g[0].id);
-}
-document.getElementById('f-sn').addEventListener('input', e => { e.target.dataset.touched = '1'; });
+document.getElementById('f-sn').addEventListener('input', e => { e.target.dataset.touched = '1'; if (typeof REP !== 'undefined' && REP.on) repRender(); });
+document.getElementById('sn-one').addEventListener('click', e => { e.preventDefault(); const sn = document.getElementById('f-sn'); sn.value = 1; sn.dataset.touched = '1'; if (REP.on) repRender(); });
+document.getElementById('sn-auto').addEventListener('click', async e => {
+  e.preventDefault(); if (!editing) return;
+  const ex = editing; await writeBooking('update', { session_no: Math.abs(ex.sessionNo || 1) }, ex.id);
+  closeModal(); await loadBookings(); toast('Η αρίθμηση ξαναγύρισε σε αυτόματη.');
+});
 ['f-name','f-phone','f-cat','f-date','f-time'].forEach(id => document.getElementById(id).addEventListener('change', () => { suggestSn(); refreshPtSum(); }));
 ['f-name','f-phone'].forEach(id => document.getElementById(id).addEventListener('input', refreshPtSum));
 function patientList(){
@@ -1771,7 +1796,8 @@ function repRender(){
   const nm = repEl('f-name').value.trim(), ph = repEl('f-phone').value.trim(), ct = repEl('f-cat').value;
   let idx = 0;
   repEl('rep-list').innerHTML = REP.rows.map((r, i) => {
-    const sn = r.on && (nm || ph) ? 'Νο ' + (projNo(nm, ph, ct, r.date, r.time, null) + idx++) : '';
+    const tb = repEl('f-sn').dataset.touched ? parseInt(repEl('f-sn').value, 10) : null;
+    const sn = r.on && (nm || ph) ? 'Νο ' + (tb ? tb + idx++ : projNo(nm, ph, ct, r.date, r.time, null) + idx++) : '';
     const d = parseYmd(r.date);
     return `<div class="rep-row ${r.chk.k === 'bad' ? 'bad' : r.chk.k === 'warn' ? 'warn' : ''} ${r.on ? '' : 'off'}"><input type="checkbox" data-i="${i}" ${r.on ? 'checked' : ''}><b>${DAYS_SHORT[dowMon(d)]} ${d.getDate()} ${MONTHS_SHORT[d.getMonth()]}</b><input type="time" step="1800" data-t="${i}" value="${r.time}"><span class="st">${sn ? `<i>${sn} ·</i>` : ""}${r.chk.t}</span></div>`;
   }).join('');
@@ -1803,7 +1829,7 @@ async function saveSeries(f){
   if (!rows.length) { setMsg('Επίλεξε τουλάχιστον ένα ραντεβού.'); return; }
   const btn = repEl('save-btn'); btn.disabled = true; btn.textContent = 'Αποθήκευση…'; setMsg('');
   const ok = [], fail = [];
-  if (f.snTouched && f.sessNo) await applyBaseline(f.sessNo, f.name, f.phone, f.cat, rows[0].date, rows[0].time, null);
+  const firstAuto = projNo(f.name, f.phone, f.cat, rows[0].date, rows[0].time, null);
   try { localStorage.setItem('sr_lastcat', f.cat); } catch(_){}
   try {
     for (const r of rows) {
@@ -1812,7 +1838,7 @@ async function saveSeries(f){
       try {
         const slotId = await claimSlot(r.date, r.time, null, f.cat, 4);
         if (!slotId) { fail.push({ r, why: 'πιασμένο' }); continue; }
-        const { error } = await writeBooking('insert', { slot_id: slotId, full_name: f.name, phone: f.phone, reason: f.reason, language: 'el', session_no: (f.snTouched && f.sessNo && !ok.length ? f.sessNo : projNo(f.name, f.phone, f.cat, r.date, r.time, null) + ok.length), duration: f.dur });
+        const { error } = await writeBooking('insert', { slot_id: slotId, full_name: f.name, phone: f.phone, reason: f.reason, language: 'el', session_no: (f.snTouched && f.sessNo && !ok.length && f.sessNo !== firstAuto ? -f.sessNo : projNo(f.name, f.phone, f.cat, r.date, r.time, null) + ok.length), duration: f.dur });
         if (error) throw error;
         ok.push(r);
       } catch (err) { console.error(err); fail.push({ r, why: 'σφάλμα' }); }
@@ -1859,8 +1885,7 @@ document.getElementById('appt-form').addEventListener('submit', async (e) => {
       if (!capOk()) return;
       const slotId = await claimSlot(date, time, null, cat, cap);
       if (!slotId) { setMsg(fullMsg); return; }
-      const myNo = snTouched && sessNo ? sessNo : projNo(name, phone, cat, date, time, null);
-      if (snTouched && sessNo) await applyBaseline(sessNo, name, phone, cat, date, time, null);
+      const autoNo = projNo(name, phone, cat, date, time, null), myNo = snTouched && sessNo && sessNo !== autoNo ? -sessNo : autoNo;
       const { error } = await writeBooking('insert', { slot_id: slotId, full_name: name, phone, reason, language: 'el', session_no: myNo, duration: dur });
       if (error) throw error;
       if (document.getElementById('f-sms').checked) sendSms(phone, name, date, time);
@@ -1885,7 +1910,7 @@ document.getElementById('appt-form').addEventListener('submit', async (e) => {
       }
       const upd = { slot_id: slotId, full_name: name, phone, reason, status };
       upd.duration = dur;
-      if (snTouched && sessNo) { upd.session_no = sessNo; await applyBaseline(sessNo, name, phone, cat, date, time, editing.id); }
+      if (snTouched && sessNo) upd.session_no = sessNo === projNo(name, phone, cat, date, time, editing.id) ? sessNo : -sessNo;
       let { error } = await writeBooking('update', upd, editing.id);
       if (error) throw error;
       if (wasActive && !willBeActive) { if (regularOld) await releaseSlot(editing.slotId, editing.date, editing.time, editing.cat); }
@@ -2055,8 +2080,8 @@ function monthlyHtml(mrows, y, m){
     <input type="text" id="mpf-name" list="mpf-dl" placeholder="Όνομα ασθενή" autocomplete="off">
     <datalist id="mpf-dl">${patientList().map(p => `<option value="${escapeHtml(p.name)}">`).join('')}</datalist>
     <select id="mpf-cat"><option value="gym">Gym</option><option value="physio">Physio</option></select>
-    <select id="mpf-prog">${programs.map(p => `<option value="${p.id}">${escapeHtml(p.label)}</option>`).join('')}<option value="other">Άλλο…</option></select>
-    <span id="mpf-custom" style="display:none;gap:8px;align-items:center">
+    <select id="mpf-prog">${CATS.map(c => `<option value="${c.id}">${escapeHtml(c.label)}</option>`).join('')}</select>
+    <span id="mpf-custom" style="display:inline-flex;gap:8px;align-items:center">
       <select id="mpf-mode"><option value="monthly">Μηνιαίο</option><option value="package">Πακέτο επισκέψεων</option><option value="visit">Ανά επίσκεψη</option></select>
       <input type="number" id="mpf-visits" min="1" step="1" value="8" title="Πόσες επισκέψεις έχει το πακέτο" style="display:none;width:90px">
       <input type="number" id="mpf-price" min="0" step="0.5" placeholder="€">
@@ -2133,7 +2158,7 @@ function renderFinance(){
   mrows.forEach(r => { paidSum += r.got; byCat[r.p.cat] += r.got; if (r.rec && r.rec.method) byMethod[r.rec.method] += r.got; if (r.left > 0) { unpaidN++; unpaidSum += r.left; } monthlyN++; });
   rows.forEach(b => { const p = pay(b.id); if (p.paid) { paidSum += +p.amount; byCat[b.cat] += +p.amount; if (p.method) byMethod[p.method] += +p.amount; } else { unpaidN++; unpaidSum += +p.amount; } });
   let html = `<div class="fin-top">
-    <div class="fin-card dark"><div class="k">Εισπράξεις μήνα</div><div class="v">${money(paidSum)}</div><div class="s">${monthlyN} μηνιαίοι · ${pkgs.length} πακέτα · ${rows.length} ραντεβού ανά επίσκεψη</div></div>
+    <div class="fin-card dark"><div class="k">Εισπράξεις μήνα</div><div class="v">${money(paidSum)}</div><div class="s">${monthlyN} μηνιαίοι · ${pkgs.length} πακέτα · ${rows.length} μεμονωμένες θεραπείες</div></div>
     <div class="fin-card"><div class="k">Απλήρωτα / υπόλοιπα</div><div class="v">${unpaidN}</div><div class="s">${unpaidSum ? 'Αναμενόμενο: ' + money(unpaidSum) : ' '}</div></div>
     <div class="fin-card"><div class="k">Ανά τμήμα</div><div class="s">Physio: <b>${money(byCat.physio)}</b><br>Gym: <b>${money(byCat.gym)}</b></div></div>
     <div class="fin-card"><div class="k">Ανά τρόπο πληρωμής</div><div class="s">Μετρητά: <b>${money(byMethod.cash)}</b><br>Κάρτα: <b>${money(byMethod.card)}</b><br>Τράπεζα: <b>${money(byMethod.bank)}</b></div></div>
@@ -2144,24 +2169,54 @@ function renderFinance(){
     <button id="mp-add">+ Πλάνο πελάτη</button><button id="pin-change">Αλλαγή PIN</button><button id="fin-lock">Κλείδωμα</button></div>`;
   html += monthlyHtml(mrows, y, m);
   html += packagesHtml(pkgs, y, m);
-  html += '<div class="fin-sub">Ανά επίσκεψη (όσοι δεν είναι μηνιαίοι ή πακέτο)</div>';
-  if (!rows.length) html += '<div class="fin-empty">Δεν υπάρχουν ραντεβού ανά επίσκεψη αυτόν τον μήνα.</div>';
+  html += '<div class="fin-sub">Μεμονωμένες θεραπείες · ένας πελάτης ανά γραμμή</div>';
+  if (!rows.length) html += '<div class="fin-empty">Δεν υπάρχουν μεμονωμένες θεραπείες αυτόν τον μήνα.</div>';
   else {
-    html += '<table class="fin-table"><thead><tr><th>Ημ/νία</th><th>Ώρα</th><th>Ονοματεπώνυμο</th><th>Τμήμα</th><th>Ποσό</th><th>Τρόπος</th><th>Πληρώθηκε</th><th>Απόδειξη</th><th>Παραπεμπτικό</th></tr></thead><tbody>';
-    rows.forEach(b => {
-      const p = pay(b.id), d = parseYmd(b.date);
-      html += `<tr class="${p.paid ? 'paid' : ''}" data-id="${b.id}">
-        <td>${DAYS_SHORT[dowMon(d)]} ${d.getDate()}/${m+1}</td><td>${b.time}</td><td><b>${escapeHtml(b.name)}</b></td><td>${b.cat === 'gym' ? 'Gym' : 'Physio'}</td>
-        <td>${amountCell(b, p)}</td>
-        <td><select data-f="method"><option value="">—</option>${Object.entries(METHODS).map(([k,v]) => `<option value="${k}"${p.method===k?' selected':''}>${v}</option>`).join('')}</select></td>
-        <td><input type="checkbox" data-f="paid"${p.paid?' checked':''}></td>
-        <td><input type="checkbox" data-f="receipt"${p.receipt?' checked':''}></td>
-        <td>${+p.amount === 20 ? `<input type="checkbox" data-f="referral"${p.referral?' checked':''} title="Παραπεμπτικό παρελήφθη">` : ''}</td></tr>`;
+    const groups = new Map();
+    rows.forEach(b => { const gk = ptKey(b.name, b.phone) + '|' + b.cat; if (!groups.has(gk)) groups.set(gk, { gk, name: b.name, cat: b.cat, key: ptKey(b.name, b.phone), list: [] }); groups.get(gk).list.push(b); });
+    html += '<table class="fin-table fin-grp"><thead><tr><th></th><th>Ονοματεπώνυμο</th><th>Τμήμα</th><th>Κατηγορία</th><th>Θεραπείες</th><th>Χρέωση</th><th>Εισπράχθηκε</th><th>Εξόφληση</th></tr></thead><tbody>';
+    [...groups.values()].sort((a, b) => nrm(a.name).localeCompare(nrm(b.name))).forEach(g => {
+      let due = 0, got = 0; g.list.forEach(b => { const p = pay(b.id); due += +p.amount || 0; if (p.paid) got += +p.amount || 0; });
+      const left = due - got, open = finOpen.has(g.gk), vp = plans.find(x => isVisitPlan(x) && x.cat === g.cat && x.patient_key === g.key);
+      html += `<tr class="grp ${left <= 0 && due > 0 ? 'paid' : ''}" data-gk="${escapeHtml(g.gk)}"><td><button class="gtog" data-gtog="${escapeHtml(g.gk)}" title="Δες τις θεραπείες">${open ? '▾' : '▸'}</button></td>
+        <td><b>${escapeHtml(g.name)}</b></td><td>${g.cat === 'gym' ? 'Gym' : 'Physio'}</td><td>${vp ? escapeHtml(catLabel(vp)) : '<span class="fin-note">χωρίς κατηγορία</span>'}</td>
+        <td><b>${g.list.length}</b> ${g.list.length === 1 ? 'θεραπεία' : 'θεραπείες'}</td><td>${money(due)}</td><td>${money(got)}${left > 0 && got > 0 ? `<div class="fin-note">υπόλοιπο ${money(left)}</div>` : ''}</td>
+        <td>${left > 0 ? `<select data-gm="${escapeHtml(g.gk)}">${Object.entries(METHODS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select> <button class="gpay" data-gpay="${escapeHtml(g.gk)}">Εξόφληση όλων</button>` : (due > 0 ? '✓ πληρώθηκε' : '')}</td></tr>`;
+      if (open) {
+        html += `<tr class="det"><td></td><td colspan="7"><table class="fin-table fin-in"><thead><tr><th>Ημ/νία</th><th>Ώρα</th><th>Ποσό</th><th>Τρόπος</th><th>Πληρώθηκε</th><th>Απόδειξη</th><th>Παραπεμπτικό</th></tr></thead><tbody>`;
+        g.list.forEach(b => {
+          const p = pay(b.id), d = parseYmd(b.date);
+          html += `<tr class="${p.paid ? 'paid' : ''}" data-id="${b.id}"><td>${DAYS_SHORT[dowMon(d)]} ${d.getDate()}/${m+1}</td><td>${b.time}</td><td>${amountCell(b, p)}</td>
+            <td><select data-f="method"><option value="">—</option>${Object.entries(METHODS).map(([k,v]) => `<option value="${k}"${p.method===k?' selected':''}>${v}</option>`).join('')}</select></td>
+            <td><input type="checkbox" data-f="paid"${p.paid?' checked':''}></td><td><input type="checkbox" data-f="receipt"${p.receipt?' checked':''}></td>
+            <td>${+p.amount === 20 ? `<input type="checkbox" data-f="referral"${p.referral?' checked':''} title="Παραπεμπτικό παρελήφθη">` : ''}</td></tr>`;
+        });
+        html += '</tbody></table></td></tr>';
+      }
     });
     html += '</tbody></table>';
   }
   view.innerHTML = html;
+  { const mp = document.getElementById('mpf-prog'); if (mp) mp.dispatchEvent(new Event('change', { bubbles: true })); }
 }
+const finOpen = new Set();
+document.getElementById('view').addEventListener('click', async e => {
+  if (!financeOn) return;
+  const tg = e.target.closest('[data-gtog]');
+  if (tg) { const k = tg.dataset.gtog; finOpen.has(k) ? finOpen.delete(k) : finOpen.add(k); renderFinance(); return; }
+  const pb = e.target.closest('[data-gpay]');
+  if (pb) {
+    const gk = pb.dataset.gpay, sel = document.querySelector(`[data-gm="${CSS.escape(gk)}"]`), method = sel ? sel.value : null;
+    const y = anchor.getFullYear(), m = anchor.getMonth(), prefix = y + '-' + pad(m + 1); let skipped = 0;
+    for (const b of bookings.filter(b => b.date.startsWith(prefix) && b.status !== 'cancelled' && (ptKey(b.name, b.phone) + '|' + b.cat) === gk)) {
+      const cur = payments[b.id], vp = plans.find(p => isVisitPlan(p) && p.cat === b.cat && p.patient_key === ptKey(b.name, b.phone)), amt = cur && +cur.amount ? +cur.amount : (vp ? +vp.price : 0);
+      if (cur && cur.paid) continue;
+      if (!amt) { skipped++; continue; }
+      await savePayment(b.id, { amount: amt, paid: true, method });
+    }
+    renderFinance(); if (skipped) alert(skipped + ' θεραπείες δεν έχουν ποσό. Άνοιξε τη γραμμή (▸) και βάλε ποσό.');
+  }
+});
 async function savePayment(id, patch){
   const cur = payments[id] || { booking_id:id, amount:0, paid:false, method:null, receipt:false };
   const next = { ...cur, ...patch, booking_id:id, updated_at:new Date().toISOString() };
@@ -2185,7 +2240,7 @@ document.getElementById('view').addEventListener('change', async e => {
   else if (k === 'receipt') patch.receipt = t.checked;
   await savePkg(p, +no, patch); renderFinance();
 });
-document.getElementById('view').addEventListener('change', e => { if (e.target.id === 'mpf-prog') document.getElementById('mpf-custom').style.display = e.target.value === 'other' ? 'inline-flex' : 'none'; if (e.target.id === 'mpf-mode') { const pk = e.target.value === 'package'; document.getElementById('mpf-visits').style.display = pk ? '' : 'none'; document.getElementById('mpf-pw').style.display = pk ? 'none' : ''; } });
+document.getElementById('view').addEventListener('change', e => { if (e.target.id === 'mpf-prog') { const cd = CATS.find(c => c.id === e.target.value); if (cd) { document.getElementById('mpf-cat').value = cd.cat; document.getElementById('mpf-mode').value = cd.mode; document.getElementById('mpf-price').value = cd.price; document.getElementById('mpf-visits').value = cd.visits; [...document.getElementById('mpf-mode').options].forEach(o => { o.hidden = !cd.modes.includes(o.value); }); document.getElementById('mpf-mode').style.display = cd.modes.length < 2 ? 'none' : ''; const pk = cd.mode === 'package'; document.getElementById('mpf-visits').style.display = pk ? '' : 'none'; document.getElementById('mpf-pw').style.display = cd.mode === 'monthly' ? '' : 'none'; } } if (e.target.id === 'mpf-mode') { const pk = e.target.value === 'package'; document.getElementById('mpf-visits').style.display = pk ? '' : 'none'; document.getElementById('mpf-pw').style.display = e.target.value === 'monthly' ? '' : 'none'; } });
 document.getElementById('view').addEventListener('change', async e => {
   if (!financeOn) return;
   const t = e.target, tr = t.closest('tr[data-mp]'); if (!tr || !t.dataset.g) return;
@@ -2208,7 +2263,7 @@ document.getElementById('view').addEventListener('click', async e => {
   if (t.id === 'mpf-save') {
     const name = document.getElementById('mpf-name').value.trim(), cat = document.getElementById('mpf-cat').value;
     const pv = document.getElementById('mpf-prog').value, start = document.getElementById('mpf-start').value;
-    let want; if (pv === 'other') want = { mode:document.getElementById('mpf-mode').value, price:+document.getElementById('mpf-price').value, pw:parseInt(document.getElementById('mpf-pw').value, 10) || null, visits:parseInt(document.getElementById('mpf-visits').value, 10) || 8 };
+    let want; if (isCustomProg(pv)) want = { mode:document.getElementById('mpf-mode').value, price:+document.getElementById('mpf-price').value, pw:parseInt(document.getElementById('mpf-pw').value, 10) || null, visits:parseInt(document.getElementById('mpf-visits').value, 10) || 8 };
     else { const pr = programs.find(p => p.id === pv); want = pr ? { mode:pr.mode, price:pr.price, pw:pr.pw, visits:pr.visits || null } : null; }
     if (!name || !want || !(want.price >= 0) || !start) { alert('Συμπλήρωσε όνομα, πρόγραμμα/τιμή και ημερομηνία έναρξης.'); return; }
     const hit = patientList().find(p => p.n2 === nrm(name));
